@@ -114,6 +114,7 @@
         <a href="${relativeRoot}index.html">Home</a>
         <a href="${relativeRoot}games/games.html">Games</a>
         <a href="${isIndex ? "index.html" : "../index.html"}" aria-current="page">Resources</a>
+        <a href="${relativeRoot}downloads/index.html">Downloads</a>
         <a href="${relativeRoot}teacher-hub/index.html">Teacher hub</a>
         <a href="${isIndex ? "lessons-and-blog/blog.html" : "../lessons-and-blog/blog.html"}">Blog</a>`;
       existingHeader.append(nav);
@@ -135,6 +136,7 @@
         <a href="${relativeRoot}index.html">Home</a>
         <a href="${relativeRoot}games/games.html">Games</a>
         <a href="${isIndex ? "index.html" : "../index.html"}" aria-current="page">Resources</a>
+        <a href="${relativeRoot}downloads/index.html">Downloads</a>
         <a href="${relativeRoot}teacher-hub/index.html">Teacher hub</a>
         <a href="${isIndex ? "lessons-and-blog/blog.html" : "../lessons-and-blog/blog.html"}">Blog</a>
       </nav>`;

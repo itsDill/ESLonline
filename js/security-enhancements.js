@@ -48,23 +48,6 @@
   };
 
   // =================================================================
-  // CONTENT SECURITY POLICY ENHANCEMENTS
-  // =================================================================
-
-  // Create trusted types policy if supported
-  if (window.trustedTypes && window.trustedTypes.createPolicy) {
-    try {
-      window.trustedTypes.createPolicy("default", {
-        createHTML: (string) => string,
-        createScript: (string) => string,
-        createScriptURL: (string) => string,
-      });
-    } catch (e) {
-      // Policy already exists, continue
-    }
-  }
-
-  // =================================================================
   // PERFORMANCE MONITORING
   // =================================================================
 
@@ -77,7 +60,11 @@
           for (const entry of list.getEntries()) {
             if (entry.entryType === "largest-contentful-paint") {
               // Track LCP but don't log to avoid console noise
-              sessionStorage.setItem("lcp", entry.startTime);
+              try {
+                sessionStorage.setItem("lcp", entry.startTime);
+              } catch {
+                // Storage may be disabled; performance monitoring is optional.
+              }
             }
           }
         });
@@ -86,42 +73,6 @@
         // Silently handle any observer errors
       }
     }
-  }
-
-  // =================================================================
-  // SECURITY ENHANCEMENTS
-  // =================================================================
-
-  // Prevent unauthorized iframe embedding
-  function preventFraming() {
-    if (window.top !== window.self) {
-      // If we're in an iframe and it's not from our domain
-      try {
-        if (window.top.location.hostname !== window.location.hostname) {
-          window.top.location = window.location;
-        }
-      } catch (e) {
-        // Cross-origin access blocked (good), break out of frame
-        window.top.location = window.location;
-      }
-    }
-  }
-
-  // Sanitize any dynamic content
-  function sanitizeContent() {
-    // Remove any potentially harmful scripts that might have been injected
-    const scripts = document.querySelectorAll(
-      'script:not([src]):not([type="application/ld+json"])'
-    );
-    scripts.forEach((script) => {
-      const content = script.textContent || script.innerText;
-      if (
-        (content && content.includes("eval(")) ||
-        content.includes("Function(")
-      ) {
-        script.remove();
-      }
-    });
   }
 
   // =================================================================
@@ -166,7 +117,7 @@
 
     // Ensure all interactive elements have proper focus indicators
     const interactiveElements = document.querySelectorAll(
-      "a, button, input, select, textarea"
+      "a, button, input, select, textarea",
     );
     interactiveElements.forEach((el) => {
       if (!el.hasAttribute("tabindex") && !el.matches(":disabled")) {
@@ -181,8 +132,6 @@
 
   // Initialize security enhancements when DOM is ready
   function initialize() {
-    preventFraming();
-    sanitizeContent();
     enhanceAccessibility();
     monitorWebVitals();
     initializeAds();
@@ -195,14 +144,6 @@
     initialize();
   }
 
-  // Additional initialization for dynamic content
-  window.addEventListener("load", () => {
-    // Final cleanup after all resources are loaded
-    setTimeout(() => {
-      sanitizeContent();
-    }, 1000);
-  });
-
   // =================================================================
   // EXPORT FOR DEBUGGING (DEVELOPMENT ONLY)
   // =================================================================
@@ -213,8 +154,6 @@
   ) {
     window.ESLSecurity = {
       monitorWebVitals,
-      preventFraming,
-      sanitizeContent,
       enhanceAccessibility,
     };
   }

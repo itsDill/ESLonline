@@ -239,6 +239,35 @@
       url: "../resources/tools/jobs.html",
       useCase: "Introduce jobs vocabulary or prepare interview practice",
     },
+    {
+      id: "visual-vocab",
+      title: "Visual Vocab",
+      category: "generator",
+      description:
+        "Turn a sentence or word list into illustrated vocabulary cards with simple definitions and context.",
+      type: "interactive",
+      level: ["beginner", "intermediate", "advanced"],
+      skills: ["vocabulary", "reading", "visual learning", "writing"],
+      contexts: [
+        "classroom",
+        "online lesson",
+        "one-to-one",
+        "teens",
+        "adults",
+        "independent practice",
+      ],
+      keywords: [
+        "visual vocab",
+        "illustrated vocabulary",
+        "picture dictionary",
+        "vocabulary cards",
+        "sentence vocabulary",
+        "flashcards",
+      ],
+      icon: "fas fa-images",
+      url: "./visualvocab/visualvocab.html",
+      useCase: "Create picture-supported vocabulary cards from lesson text",
+    },
   ];
 
   const categoryLabels = {

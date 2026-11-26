@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2456627863532019"
-      crossorigin="anonymous"
-    ></script>
-    <meta name="google-adsense-account" content="ca-pub-2456627863532019" />
+    <script src="/js/site-telemetry.js" defer></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Play Word Jenga - the fun ESL vocabulary game where you match words and definitions. Test your English word knowledge while enjoying a classic stacking challenge."
+      content="Play Word Jenga online! Say or type the target word, choose a block, and keep the tower standing in this free English vocabulary game."
     />
     <title>Word Jenga - ESL Fun Online</title>
     <link
       rel="canonical"
       href="https://eslfunonline.com/games/word-jenga/play.html"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <style>
       * {
@@ -423,57 +424,124 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../../css/word-jenga-play.css" />
   </head>
-  <body>
+  <body class="word-jenga-page">
+    <header class="wj-nav-header">
+      <nav aria-label="Game navigation">
+        <a href="../../index.html" class="wj-nav-btn">⌂ <span>Home</span></a>
+        <a href="../games.html" class="wj-nav-btn">🎮 <span>Games</span></a>
+      </nav>
+      <span class="wj-brand">WORD JENGA</span>
+    </header>
     <div class="game-wrapper">
       <div class="header">
         <h1>🎮 Word Jenga</h1>
-        <p>Speak the word, pull the block, keep the tower standing!</p>
+        <p>
+          Say or type the word, choose a block, and keep the tower standing!
+        </p>
       </div>
 
       <div class="game-container">
-        <div class="tower-area">
-          <div class="tower">
-            <div class="tower-stack" id="towerStack"></div>
+        <section class="tower-area" aria-label="Jenga tower">
+          <div class="tower-heading">
+            <span class="tower-kicker">YOUR TOWER</span>
+            <span
+              id="towerStatus"
+              class="tower-status"
+              role="status"
+              aria-live="polite"
+              >Say the word to choose a block</span
+            >
           </div>
-        </div>
+          <div class="tower">
+            <div
+              class="tower-stack"
+              id="towerStack"
+              aria-label="Tower blocks"
+            ></div>
+          </div>
+          <div class="tower-base" aria-hidden="true"></div>
+        </section>
 
         <div class="sidebar">
           <div class="score-panel">
-            <h3>Score</h3>
-            <div class="score-value" id="score">0</div>
-            <div class="score-label">Blocks Removed</div>
+            <div class="score-row">
+              <div>
+                <h3>Blocks removed</h3>
+                <div class="score-value" id="score">0</div>
+              </div>
+              <div class="best-score">
+                <span>BEST</span><strong id="bestScore">0</strong>
+              </div>
+            </div>
           </div>
 
           <div class="instruction-panel">
-            <h3>📝 How to Play</h3>
+            <h3>📝 Speak or spell it</h3>
+            <p class="wj-instructions">
+              Say or type the word below. Once it’s correct, select a glowing
+              block from below the top two layers.
+            </p>
             <div class="word-display" id="wordDisplay">Speak the Word</div>
-            <button class="mic-button" id="micButton">🎤 Say the Word</button>
-            <div class="feedback" id="feedback"></div>
-            <button
-              class="btn btn-secondary"
-              id="skipBtn"
-              style="width: 100%; margin-top: 10px"
-            >
-              ⏭️ Skip Word
-            </button>
+            <form class="wj-answer-form" id="answerForm">
+              <label for="wordAnswer">Type the word</label>
+              <div class="wj-input-row">
+                <input
+                  id="wordAnswer"
+                  name="wordAnswer"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="Type the word you see"
+                  required
+                /><button class="wj-check-btn" type="submit">Check</button>
+              </div>
+            </form>
+            <div class="wj-action-row">
+              <button class="mic-button" id="micButton" type="button">
+                🎤 Say the Word
+              </button>
+              <button class="btn btn-secondary" id="skipBtn" type="button">
+                Skip word
+              </button>
+            </div>
+            <div
+              class="feedback"
+              id="feedback"
+              role="status"
+              aria-live="polite"
+            ></div>
           </div>
         </div>
       </div>
 
-      <div class="game-over-overlay" id="gameOverOverlay">
-        <div class="game-over-modal" id="gameOverModal">
+      <p class="wj-howto">
+        <strong>How to play:</strong> spell or pronounce each target word, then
+        remove a highlighted block. Blocks in the top two layers are protected.
+        The tower becomes unstable when no safe blocks remain.
+      </p>
+
+      <div
+        class="game-over-overlay"
+        id="gameOverOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gameOverTitle"
+      >
+        <div class="game-over-modal" id="gameOverModal" tabindex="-1">
           <h2 id="gameOverTitle">🎉 Victory!</h2>
           <div class="game-over-stats">
             <p>Tower Height: <span id="finalScore">0</span> Blocks</p>
             <div class="score">Game Over</div>
           </div>
           <div class="button-group">
-            <button class="btn btn-primary" onclick="location.reload()">
+            <button class="btn btn-primary" id="playAgainBtn" type="button">
               🔄 Play Again
             </button>
             <a
-              href="../../games/games.html"
+              href="../games.html"
               class="btn btn-secondary"
               style="text-decoration: none"
             >
@@ -484,6 +552,15 @@
       </div>
     </div>
 
+    <button
+      class="wj-fullscreen-btn"
+      id="fullscreenButton"
+      type="button"
+      aria-label="Enter fullscreen"
+    >
+      ⛶ <span>Fullscreen</span>
+    </button>
+
     <script>
       // Game State
       const gameState = {
@@ -492,6 +569,9 @@
         gameOver: false,
         currentWord: null,
         currentListening: false,
+        wordAccepted: false,
+        busy: false,
+        bestScore: 0,
       };
 
       // Vocabulary List
@@ -542,77 +622,164 @@
         gameState.blocks = [];
         gameState.score = 0;
         gameState.gameOver = false;
+        gameState.wordAccepted = false;
+        gameState.busy = false;
+        try {
+          gameState.bestScore =
+            Number(localStorage.getItem("wordJengaBest")) || 0;
+        } catch {
+          gameState.bestScore = 0;
+        }
+        document.getElementById("gameOverOverlay").classList.remove("show");
+        document.getElementById("towerStack").classList.remove("collapse");
 
-        // Create 15 blocks (no text)
-        const blockCount = 15;
+        // Build nine three-block layers. Each new layer turns across the depth
+        // of the stack, like a real Jenga tower.
+        const blockCount = 27;
         for (let i = 0; i < blockCount; i++) {
-          const block = document.createElement("div");
-          block.className = "block";
-          block.style.bottom = i * 40 + "px";
-          block.dataset.index = i;
+          const layer = Math.floor(i / 3);
+          const slot = i % 3;
+          const across = (slot - 1) * 30;
+          const block = document.createElement("button");
+          block.type = "button";
+          block.className = `block wood-${layer % 3}`;
+          block.style.bottom = `${layer * 32}px`;
+          block.style.left = "50%";
+          block.style.setProperty(
+            "--block-x",
+            layer % 2 === 0 ? "0px" : `${across}px`,
+          );
+          block.style.setProperty(
+            "--block-z",
+            layer % 2 === 0 ? `${across}px` : "0px",
+          );
+          block.style.setProperty(
+            "--block-turn",
+            layer % 2 === 0 ? "0deg" : "90deg",
+          );
+          block.dataset.index = String(i);
+          block.dataset.layer = String(layer);
+          block.setAttribute(
+            "aria-label",
+            `Block ${slot + 1}, layer ${layer + 1}`,
+          );
+          for (const faceName of ["back", "top", "end"]) {
+            const face = document.createElement("span");
+            face.className = `block-face block-face-${faceName}`;
+            face.setAttribute("aria-hidden", "true");
+            block.appendChild(face);
+          }
+          block.addEventListener("click", () => removeBlock(i));
 
           towerStack.appendChild(block);
           gameState.blocks.push({
             element: block,
             index: i,
+            layer,
             removed: false,
           });
         }
 
-        // Choose first word
+        document.getElementById("score").textContent = "0";
+        document.getElementById("bestScore").textContent = gameState.bestScore;
         chooseNewWord();
-        updateScore();
-        clearFeedback();
       }
 
       function chooseNewWord() {
         gameState.currentWord = getRandomWord();
+        gameState.wordAccepted = false;
         document.getElementById("wordDisplay").textContent =
           gameState.currentWord.toUpperCase();
+        const answer = document.getElementById("wordAnswer");
+        answer.value = "";
+        answer.disabled = false;
+        answer.focus({ preventScroll: true });
+        document.querySelector(".wj-check-btn").disabled = false;
+        document.getElementById("micButton").disabled = false;
+        document.getElementById("skipBtn").disabled = false;
         clearFeedback();
+        updateTowerButtons();
       }
 
       function getRandomWord() {
         return vocabulary[Math.floor(Math.random() * vocabulary.length)];
       }
 
-      function removeRandomBlock() {
-        if (gameState.gameOver) return;
+      function getTopLayer() {
+        return Math.max(
+          ...gameState.blocks
+            .filter((block) => !block.removed)
+            .map((block) => block.layer),
+        );
+      }
 
-        // Get available blocks
-        const availableBlocks = gameState.blocks.filter((b) => !b.removed);
-        if (availableBlocks.length === 0) return;
+      function isSafeBlock(block) {
+        const topLayer = getTopLayer();
+        const remainingInLayer = gameState.blocks.filter(
+          (item) => item.layer === block.layer && !item.removed,
+        ).length;
+        return (
+          !block.removed && block.layer < topLayer - 1 && remainingInLayer > 1
+        );
+      }
 
-        // Pick a random block
-        const randomBlock =
-          availableBlocks[Math.floor(Math.random() * availableBlocks.length)];
+      function updateTowerButtons() {
+        gameState.blocks.forEach((block) => {
+          const selectable =
+            gameState.wordAccepted &&
+            !gameState.busy &&
+            !gameState.gameOver &&
+            isSafeBlock(block);
+          block.element.disabled = !selectable;
+          block.element.classList.toggle("selectable", selectable);
+          block.element.setAttribute("aria-disabled", String(!selectable));
+        });
 
-        randomBlock.removed = true;
-        randomBlock.element.classList.add("removing");
-        gameState.score++;
-        updateScore();
+        const status = document.getElementById("towerStatus");
+        if (gameState.busy) {
+          status.textContent = "Easy does it…";
+        } else if (gameState.wordAccepted) {
+          status.textContent = "Great! Choose one of the glowing blocks";
+        } else if (gameState.gameOver) {
+          status.textContent = "Game over—start a new tower to play again";
+        } else {
+          status.textContent = "Say or type the target word to unlock blocks";
+        }
+      }
 
-        // Wobble remaining blocks
-        setTimeout(() => {
+      function removeBlock(index) {
+        const block = gameState.blocks[index];
+        if (
+          !block ||
+          !gameState.wordAccepted ||
+          gameState.busy ||
+          !isSafeBlock(block)
+        )
+          return;
+
+        gameState.busy = true;
+        gameState.wordAccepted = false;
+        block.removed = true;
+        block.element.classList.add("removing");
+        document.getElementById("wordAnswer").disabled = true;
+        document.querySelector(".wj-check-btn").disabled = true;
+        updateTowerButtons();
+
+        window.setTimeout(() => {
+          block.element.hidden = true;
+          gameState.score++;
+          updateScore();
           wobbleTower();
-          randomBlock.element.style.display = "none";
+          gameState.busy = false;
 
-          // Calculate stability based on blocks removed
-          const blocksRemoved = gameState.blocks.filter(
-            (b) => b.removed,
-          ).length;
-          const collapseChance = blocksRemoved / gameState.blocks.length;
-
-          if (Math.random() < collapseChance * 0.35) {
-            // Higher chance of collapse as more blocks are removed
-            setTimeout(endGame, 600);
-          } else {
-            // Choose next word
-            setTimeout(() => {
-              chooseNewWord();
-            }, 500);
+          const hasSafeBlocks = gameState.blocks.some(isSafeBlock);
+          if (!hasSafeBlocks) {
+            endGame();
+            return;
           }
-        }, 300);
+
+          chooseNewWord();
+        }, 450);
       }
 
       function wobbleTower() {
@@ -625,6 +792,16 @@
 
       function updateScore() {
         document.getElementById("score").textContent = gameState.score;
+        if (gameState.score > gameState.bestScore) {
+          gameState.bestScore = gameState.score;
+          document.getElementById("bestScore").textContent =
+            gameState.bestScore;
+          try {
+            localStorage.setItem("wordJengaBest", String(gameState.bestScore));
+          } catch {
+            // Best score remains available for the current page session.
+          }
+        }
       }
 
       function clearFeedback() {
@@ -633,7 +810,13 @@
         feedback.className = "feedback";
       }
 
-      // Speech Recognition
+      function setFeedback(message, type = "") {
+        const feedback = document.getElementById("feedback");
+        feedback.textContent = message;
+        feedback.className = `feedback${type ? ` ${type}` : ""}`;
+      }
+
+      // Speech recognition is optional; the typed answer always works.
       let recognition;
       if (
         "webkitSpeechRecognition" in window ||
@@ -649,72 +832,109 @@
         recognition.onstart = () => {
           gameState.currentListening = true;
           document.getElementById("micButton").classList.add("listening");
-          document.getElementById("feedback").textContent = "🎤 Listening...";
-          document.getElementById("feedback").className =
-            "feedback listening-text";
+          setFeedback("Listening—say the word now…", "listening-text");
         };
 
         recognition.onresult = (event) => {
-          let transcript = "";
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            transcript += event.results[i][0].transcript;
-          }
-
-          if (event.results[event.results.length - 1].isFinal) {
-            transcript = transcript.toLowerCase().trim();
+          const result = event.results[event.resultIndex];
+          if (result?.isFinal) {
+            const transcript = result[0].transcript.trim();
+            document.getElementById("wordAnswer").value = transcript;
             checkWord(transcript);
           }
         };
 
         recognition.onerror = (event) => {
-          document.getElementById("feedback").textContent =
-            "🎤 Unable to recognize. Try again!";
-          document.getElementById("feedback").className = "feedback error";
+          const message =
+            event.error === "not-allowed"
+              ? "Microphone permission is off. Type the word instead."
+              : event.error === "no-speech"
+                ? "No speech heard. Try again or type the word."
+                : "Could not recognize that. Try again or type the word.";
+          setFeedback(message, "error");
         };
 
         recognition.onend = () => {
           gameState.currentListening = false;
           document.getElementById("micButton").classList.remove("listening");
+          if (!gameState.wordAccepted && !gameState.gameOver) {
+            document.getElementById("wordAnswer").disabled = false;
+          }
         };
       }
 
       function startListening() {
-        if (gameState.gameOver || !recognition) {
+        if (gameState.gameOver || gameState.busy || gameState.wordAccepted) {
           return;
         }
-        recognition.start();
+        if (!recognition) {
+          setFeedback(
+            "Speech recognition is unavailable here. Type the word instead.",
+            "error",
+          );
+          document.getElementById("wordAnswer").focus();
+          return;
+        }
+        try {
+          document.getElementById("wordAnswer").disabled = true;
+          recognition.start();
+        } catch {
+          document.getElementById("wordAnswer").disabled = false;
+          setFeedback(
+            "The microphone is already listening. Say the word now.",
+            "listening-text",
+          );
+        }
       }
 
-      function checkWord(spoken) {
+      function checkWord(answer) {
+        if (gameState.gameOver || gameState.busy || gameState.wordAccepted)
+          return;
+        document.getElementById("wordAnswer").disabled = false;
+        const normalizedAnswer = answer
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z]/g, "");
         const correctWord = gameState.currentWord.toLowerCase();
-        const feedback = document.getElementById("feedback");
-
-        // Check if spoken word matches (flexible matching)
-        if (
-          spoken.includes(correctWord) ||
-          correctWord.includes(spoken.split(" ")[0])
-        ) {
-          feedback.textContent = `✅ Correct! "${spoken}" - Block removed!`;
-          feedback.className = "feedback success";
-          setTimeout(removeRandomBlock, 600);
+        if (!normalizedAnswer) {
+          setFeedback("Type or say the target word first.", "error");
+          return;
+        }
+        if (normalizedAnswer === correctWord) {
+          gameState.wordAccepted = true;
+          document.getElementById("wordAnswer").disabled = true;
+          document.querySelector(".wj-check-btn").disabled = true;
+          document.getElementById("micButton").disabled = true;
+          setFeedback(
+            "Correct! Now choose a glowing block from the tower.",
+            "success",
+          );
+          updateTowerButtons();
         } else {
-          feedback.textContent = `❌ Wrong word. You said: "${spoken}"`;
-          feedback.className = "feedback error";
+          setFeedback(
+            `Not quite—try spelling “${gameState.currentWord}” again.`,
+            "error",
+          );
+          document.getElementById("wordAnswer").select();
         }
       }
 
       function skipBlock() {
-        if (gameState.gameOver) return;
-        const feedback = document.getElementById("feedback");
-        feedback.textContent = "⏭️ Word skipped!";
-        feedback.className = "feedback error";
-        setTimeout(() => {
-          chooseNewWord();
-        }, 500);
+        if (gameState.gameOver || gameState.busy) return;
+        if (recognition && gameState.currentListening) recognition.abort();
+        setFeedback("New word coming up…", "listening-text");
+        chooseNewWord();
       }
 
       function endGame() {
         gameState.gameOver = true;
+        gameState.wordAccepted = false;
+        if (recognition && gameState.currentListening) recognition.abort();
+        document.getElementById("wordAnswer").disabled = true;
+        document.querySelector(".wj-check-btn").disabled = true;
+        document.getElementById("micButton").disabled = true;
+        document.getElementById("skipBtn").disabled = true;
+        updateTowerButtons();
         const stack = document.getElementById("towerStack");
         stack.classList.add("collapse");
 
@@ -743,6 +963,7 @@
         }
 
         overlay.classList.add("show");
+        modal.focus();
       }
 
       // Event Listeners
@@ -750,6 +971,42 @@
         .getElementById("micButton")
         .addEventListener("click", startListening);
       document.getElementById("skipBtn").addEventListener("click", skipBlock);
+      document
+        .getElementById("answerForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          checkWord(document.getElementById("wordAnswer").value);
+        });
+      document.getElementById("playAgainBtn").addEventListener("click", () => {
+        document.getElementById("micButton").disabled = false;
+        document.getElementById("skipBtn").disabled = false;
+        initGame();
+      });
+      document
+        .getElementById("fullscreenButton")
+        .addEventListener("click", async () => {
+          const game = document.querySelector(".game-wrapper");
+          try {
+            if (!document.fullscreenElement) await game.requestFullscreen();
+            else await document.exitFullscreen();
+          } catch {
+            setFeedback(
+              "Fullscreen is not available in this browser.",
+              "error",
+            );
+          }
+        });
+      document.addEventListener("fullscreenchange", () => {
+        const fullscreen = Boolean(document.fullscreenElement);
+        const button = document.getElementById("fullscreenButton");
+        button.setAttribute(
+          "aria-label",
+          fullscreen ? "Exit fullscreen" : "Enter fullscreen",
+        );
+        button.querySelector("span").textContent = fullscreen
+          ? "Exit"
+          : "Fullscreen";
+      });
 
       // Initialize game on load
       window.addEventListener("load", initGame);

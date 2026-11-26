@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/js/site-telemetry.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Guide the snake, collect English vocabulary words, and practice while you play."
+    />
+    <link rel="canonical" href="https://eslfunonline.com/games/snake/" />
+    <meta name="theme-color" content="#eef3ff" />
+    <title>Snake ESL | Free English Learning Game | ESL Fun Online</title>
+    <style>
+      :root {
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: #17233c;
+        background: #f4f7ff;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 90% 10%, #dfe8ff 0, transparent 28rem),
+          #f4f7ff;
+      }
+      header {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 max(22px, calc((100vw - 1080px) / 2));
+        background: #fff;
+        border-bottom: 1px solid #e6ebf5;
+      }
+      header a {
+        color: #4054b8;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .brand {
+        color: #18233b;
+        font-size: 1.04rem;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: auto;
+        padding: 54px 24px 72px;
+      }
+      .crumb {
+        color: #7a879e;
+        font-size: 0.9rem;
+        margin-bottom: 24px;
+      }
+      .crumb a {
+        color: #5969bb;
+        text-decoration: none;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #e6ebf5;
+        border-radius: 28px;
+        padding: clamp(28px, 6vw, 64px);
+        box-shadow: 0 18px 50px #263b7212;
+      }
+      .kicker {
+        color: #6375d5;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        font-weight: 800;
+        font-size: 0.75rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.7rem);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 12px 0 18px;
+      }
+      p {
+        line-height: 1.7;
+        color: #627089;
+      }
+      .hero-copy > p {
+        font-size: 1.08rem;
+        max-width: 54ch;
+      }
+      .game-art {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+        border-radius: 18px;
+      }
+      .game-art-placeholder {
+        min-height: 220px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #edf1ff, #e2f6f1);
+        font-size: 5rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 27px;
+      }
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 50px;
+        padding: 0 23px;
+        border-radius: 13px;
+        background: #5265cc;
+        color: white;
+        text-decoration: none;
+        font-weight: 800;
+        box-shadow: 0 8px 18px #5265cc30;
+      }
+      .button.secondary {
+        color: #4353a8;
+        background: #eef1ff;
+        box-shadow: none;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .detail {
+        padding: 20px 22px;
+        background: #fff;
+        border: 1px solid #e6ebf5;
+        border-radius: 18px;
+      }
+      .detail h2 {
+        font-size: 1rem;
+        margin: 0 0 6px;
+      }
+      .detail p {
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      .note {
+        margin: 25px 4px;
+        color: #7a879e;
+        font-size: 0.88rem;
+      }
+      footer {
+        text-align: center;
+        padding: 24px;
+        color: #7a879e;
+        font-size: 0.9rem;
+      }
+      footer a {
+        color: #5265cc;
+      }
+      @media (max-width: 720px) {
+        header {
+          height: 62px;
+          padding: 0 18px;
+        }
+        .wrap {
+          padding: 32px 16px 48px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 28px 22px;
+        }
+        .game-art {
+          max-height: 220px;
+          grid-row: 1;
+        }
+        .details {
+          grid-template-columns: 1fr;
+        }
+        .actions .button {
+          width: 100%;
+        }
+      }
+    </style>
+
+    <link
+      rel="stylesheet"
+      href="../../css/header-consolidated.css?v=20261125-global-chrome"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="../../index.html" class="logo-container">
+            <img
+              src="../../images/1.png"
+              alt="ESL Fun Online Logo"
+              class="logo-image"
+              width="40"
+              height="40"
+            />
+            <span class="logo-text">ESL Fun Online</span>
+          </a>
+
+          <ul
+            class="nav-links"
+            id="navLinks"
+            role="menubar"
+            aria-label="Main navigation"
+          >
+            <li class="nav-item" role="none">
+              <a href="../../index.html" class="nav-link" role="menuitem">
+                <i class="fas fa-home"></i>
+                Home
+              </a>
+            </li>
+            <li class="nav-item" role="none">
+              <a href="../../games/games.html" class="nav-link" role="menuitem">
+                <i class="fas fa-dice"></i>
+                Games
+              </a>
+            </li>
+            <li class="nav-item" role="none">
+              <a
+                href="../../resources/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
+                <i class="fas fa-book-open"></i>
+                Resources
+              </a>
+            </li>
+            <li class="nav-item" role="none">
+              <a
+                href="../../downloads/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
+                <i class="fas fa-download" aria-hidden="true"></i>
+                Downloads
+              </a>
+            </li>
+            <li class="nav-item" role="none">
+              <a
+                href="../../teacher-hub/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
+                <i class="fas fa-chalkboard-user"></i>
+                Teacher
+              </a>
+            </li>
+            <li class="nav-item" role="none">
+              <a
+                href="../../resources/lessons-and-blog/blog.html"
+                class="nav-link"
+                role="menuitem"
+              >
+                <i class="fas fa-blog"></i>
+                Blog
+              </a>
+            </li>
+          </ul>
+
+          <div class="controls">
+            <button
+              class="control-btn theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+          <button
+            class="control-btn mobile-toggle"
+            id="mobileToggle"
+            aria-label="Toggle mobile menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <div aria-hidden="true" style="height: 70px"></div>
+
+    <main class="wrap" id="main-content">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../games.html">Games</a> / Snake ESL
+      </nav>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="kicker">Free English learning game</span>
+          <h1>Snake ESL</h1>
+          <p>
+            Guide the snake, collect English vocabulary words, and practice
+            while you play.
+          </p>
+          <div class="actions">
+            <a class="button" href="play.html"
+              >Play Snake ESL <span aria-hidden="true">&nbsp;→</span></a
+            ><a class="button secondary" href="../games.html"
+              >Browse all games</a
+            >
+          </div>
+        </div>
+        <img
+          class="game-art"
+          src="image.png"
+          alt="Snake ESL game artwork"
+          width="360"
+          height="220"
+        />
+      </section>
+      <section class="details" aria-label="Game information">
+        <article class="detail">
+          <h2>How to play</h2>
+          <p>
+            Open the game and follow the on-screen instructions. You can play in
+            a modern browser on desktop, tablet, or mobile.
+          </p>
+        </article>
+        <article class="detail">
+          <h2>Practice English</h2>
+          <p>
+            Use each round to review words, build fluency, and learn through
+            active practice.
+          </p>
+        </article>
+        <article class="detail">
+          <h2>Free to play</h2>
+          <p>
+            No account is needed. Return to this page any time to start a new
+            round.
+          </p>
+        </article>
+      </section>
+      <p class="note">
+        For classroom use, project the game or let learners take turns on a
+        shared device.
+      </p>
+    </main>
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <!-- Brand Section -->
+          <div class="footer-section footer-brand">
+            <div class="brand-header">
+              <picture>
+                <source
+                  srcset="../../images/logo-optimized.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="../../images/logo-optimized.png"
+                  alt="ESL Fun Online"
+                  class="footer-logo"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </picture>
+              <h3>ESL Fun Online</h3>
+            </div>
+            <p>
+              Transform your English and coding skills with our premium
+              interactive resources.
+            </p>
+          </div>
+
+          <!-- English Learning Section -->
+          <div class="footer-section">
+            <h3><i class="fas fa-graduation-cap"></i> English</h3>
+            <ul>
+              <li>
+                <a href="../../resources/english/grammar.html"
+                  ><i class="fas fa-spell-check"></i><span>Grammar</span></a
+                >
+              </li>
+              <li>
+                <a href="../../resources/english/vocabguide.html"
+                  ><i class="fas fa-book-open"></i><span>Vocabulary</span></a
+                >
+              </li>
+              <li>
+                <a href="../../resources/business/presentation-coach.html"
+                  ><i class="fas fa-handshake"></i><span>Business</span></a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick Links Section -->
+          <div class="footer-section">
+            <h3><i class="fas fa-link"></i> Quick Links</h3>
+            <ul>
+              <li>
+                <a href="../../resources/index.html"
+                  ><i class="fas fa-book-open"></i><span>Resources</span></a
+                >
+              </li>
+              <li>
+                <a href="../../games/games.html"
+                  ><i class="fas fa-gamepad"></i><span>Games</span></a
+                >
+              </li>
+              <li>
+                <a href="../../teacher-hub/index.html"
+                  ><i class="fas fa-tools"></i><span>Tools</span></a
+                >
+              </li>
+              <li>
+                <a href="../../resources/lessons-and-blog/blog.html"
+                  ><i class="fas fa-book-open"></i><span>Blog</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-center">
+            <div class="footer-links">
+              <a href="../../privacy.html"
+                ><i class="fas fa-shield-alt"></i>Privacy</a
+              >
+              <a href="../../terms.html"
+                ><i class="fas fa-file-contract"></i>Terms</a
+              >
+              <a href="../../cookies.html"
+                ><i class="fas fa-cookie-bite"></i>Cookies</a
+              >
+            </div>
+          </div>
+
+          <div class="footer-bottom-left">
+            <p>
+              &copy; 2026 <strong>ESL Fun Online</strong>. All rights reserved.
+            </p>
+            <p class="footer-subtitle">Empowering learners worldwide</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../js/navigation.js?v=20261124-downloads" defer></script>
+  </body>
+</html>

@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2456627863532019"
-      crossorigin="anonymous"
-    ></script>
-    <meta name="google-adsense-account" content="ca-pub-2456627863532019" />
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -18,6 +12,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2456627863532019"
+      crossorigin="anonymous"
+    ></script>
 
     <title>
       English UNO Card Game - Learn Vocabulary While Playing | Free ESL Game
@@ -55,6 +54,7 @@
       gtag("js", new Date());
       gtag("config", "G-9G9RD6BHLN");
     </script>
+    <script src="../../js/game-analytics.js" defer></script>
     <!-- Favicon and Icons - Optimized for Google Search -->
     <link rel="icon" href="../../favicon.ico" sizes="any" />
     <link
@@ -254,7 +254,7 @@
             "@type": "ListItem",
             "position": 3,
             "name": "English UNO",
-            "item": "https://eslfunonline.com/games/uno/"
+            "item": "https://eslfunonline.com/games/uno/play.html"
           }
         ]
       }
@@ -419,7 +419,7 @@
       /* Fun Game Background */
       body {
         background-color: #0a0e27;
-        background-image: url("../images/uno-bg.png");
+        background-image: url("uno-bg.png");
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -2006,6 +2006,487 @@
       .playable-count {
         display: none !important;
       }
+
+      /* Desktop-style game window, matching the Crossword game chrome. */
+      .uno-window {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        width: min(100% - 32px, 1480px);
+        min-width: 0;
+        flex-direction: column;
+        margin: clamp(12px, 2.5vw, 32px) auto 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        background: rgba(12, 18, 43, 0.82);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .uno-window-bar {
+        display: flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(8, 13, 32, 0.84);
+        color: #f8fafc;
+      }
+
+      .uno-window-title,
+      .uno-window-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .uno-window-title {
+        min-width: 0;
+        gap: 10px;
+        font-size: 0.82rem;
+        font-weight: 750;
+        letter-spacing: 0.02em;
+      }
+
+      .uno-window-title span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .uno-window-lights {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 6px;
+      }
+
+      .uno-window-lights i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #fb7185;
+      }
+
+      .uno-window-lights i:nth-child(2) {
+        background: #fbbf24;
+      }
+
+      .uno-window-lights i:nth-child(3) {
+        background: #34d399;
+      }
+
+      .uno-window-actions {
+        flex: 0 0 auto;
+        gap: 7px;
+      }
+
+      .uno-window-action {
+        display: inline-grid;
+        width: 34px;
+        height: 30px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .uno-window-action:hover,
+      .uno-window-action:focus-visible {
+        background: rgba(255, 255, 255, 0.18);
+        outline: 2px solid #46bbe5;
+        outline-offset: 2px;
+      }
+
+      .uno-window-body {
+        display: grid;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        align-items: stretch;
+        gap: 20px;
+        padding: 16px;
+      }
+
+      .uno-game-main {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+      }
+
+      .uno-game-main .game-header {
+        flex: 0 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
+      }
+
+      .uno-game-main .game-container {
+        width: 100%;
+        max-width: none;
+        min-height: 620px;
+        min-height: min(720px, calc(100dvh - 180px));
+        flex: 1;
+        padding: 12px 4px 4px;
+      }
+
+      .uno-ad-rail {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 14px;
+        padding-top: 72px;
+      }
+
+      .uno-ad-card {
+        display: grid;
+        width: 100%;
+        min-height: 292px;
+        align-content: start;
+        justify-items: center;
+        gap: 10px;
+        padding: 14px 0;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        background: rgba(5, 10, 27, 0.45);
+      }
+
+      .uno-ad-label {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .uno-ad-card .adsbygoogle {
+        display: inline-block;
+        width: 300px;
+        height: 250px;
+      }
+
+      .uno-discover-section,
+      .uno-bottom-ad-section {
+        width: min(1200px, calc(100% - 32px));
+        margin: 28px auto 0;
+      }
+
+      .uno-discover-section {
+        padding: clamp(18px, 3vw, 28px);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 20px;
+        background: linear-gradient(145deg, #101a37, #172443);
+        box-shadow: 0 18px 44px rgba(2, 6, 23, 0.28);
+        color: #f8fafc;
+      }
+
+      .uno-discover-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .uno-discover-heading h2 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      }
+
+      .uno-discover-heading p {
+        margin: 5px 0 0;
+        color: #cbd5e1;
+        font-size: 0.9rem;
+      }
+
+      .uno-discover-all {
+        flex: 0 0 auto;
+        color: #7dd3fc;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .uno-discover-all:hover,
+      .uno-discover-all:focus-visible {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .uno-discover-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .uno-game-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(226, 232, 240, 0.16);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #f8fafc;
+        text-decoration: none;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .uno-game-card:hover,
+      .uno-game-card:focus-visible {
+        transform: translateY(-4px);
+        border-color: rgba(125, 211, 252, 0.8);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        outline: none;
+      }
+
+      .uno-game-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        background: #263451;
+      }
+
+      .uno-game-card-title {
+        display: block;
+        padding: 11px 12px 13px;
+        font-size: 0.9rem;
+        font-weight: 750;
+        line-height: 1.3;
+      }
+
+      .uno-bottom-ad-section {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        min-height: 120px;
+        margin-top: 22px;
+        padding: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        background: rgba(8, 15, 35, 0.72);
+      }
+
+      .uno-bottom-ad-label {
+        color: rgba(226, 232, 240, 0.65);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .uno-bottom-ad-section .adsbygoogle {
+        display: block;
+        width: 100%;
+        min-height: 90px;
+      }
+
+      @media (max-width: 900px) {
+        .uno-discover-grid {
+          display: flex;
+          overflow-x: auto;
+          gap: 12px;
+          padding: 2px 2px 12px;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: thin;
+          overscroll-behavior-inline: contain;
+        }
+
+        .uno-game-card {
+          flex: 0 0 clamp(170px, 29vw, 220px);
+          scroll-snap-align: start;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .uno-discover-section,
+        .uno-bottom-ad-section {
+          width: calc(100% - 20px);
+          margin-top: 18px;
+          border-radius: 14px;
+        }
+
+        .uno-discover-heading {
+          align-items: flex-start;
+        }
+
+        .uno-discover-heading p {
+          font-size: 0.8rem;
+        }
+
+        .uno-discover-all {
+          padding-top: 3px;
+          font-size: 0.78rem;
+        }
+
+        .uno-game-card {
+          flex-basis: 68vw;
+          max-width: 240px;
+        }
+      }
+
+      .uno-window.is-minimized .uno-window-body {
+        display: none;
+      }
+
+      .uno-window.is-maximized {
+        position: fixed;
+        z-index: 120;
+        inset: max(8px, env(safe-area-inset-top))
+          max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom))
+          max(8px, env(safe-area-inset-left));
+        width: auto;
+        max-width: none;
+        margin: 0;
+        border-radius: 16px;
+      }
+
+      .uno-window.is-maximized .uno-window-body {
+        grid-template-columns: minmax(0, 1fr);
+        flex: 1;
+        overflow: auto;
+      }
+
+      .uno-window.is-maximized .uno-game-main .game-container {
+        min-height: 0;
+      }
+
+      .uno-window.is-maximized .uno-ad-rail {
+        display: none;
+      }
+
+      body.uno-window-maximized,
+      html.uno-window-maximized {
+        overflow: hidden;
+      }
+
+      .uno-window:fullscreen,
+      .uno-window:-webkit-full-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: #0a0e27;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .uno-window:fullscreen .uno-window-bar,
+      .uno-window:-webkit-full-screen .uno-window-bar {
+        display: none;
+      }
+
+      .uno-window:fullscreen .uno-window-body,
+      .uno-window:-webkit-full-screen .uno-window-body {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        gap: 0;
+        overflow: auto;
+        padding: 0;
+      }
+
+      .uno-window:fullscreen .uno-game-main,
+      .uno-window:-webkit-full-screen .uno-game-main {
+        width: 100%;
+        min-height: 0;
+        flex: 1;
+      }
+
+      .uno-window:fullscreen .uno-game-main .game-container,
+      .uno-window:-webkit-full-screen .uno-game-main .game-container {
+        width: 100%;
+        max-width: none;
+        min-height: 0 !important;
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px 0 !important;
+      }
+
+      .uno-window:fullscreen .game-board,
+      .uno-window:-webkit-full-screen .game-board {
+        min-height: 0;
+        gap: clamp(0.2rem, 1vh, 0.6rem);
+      }
+
+      .uno-window:fullscreen .player-hand,
+      .uno-window:-webkit-full-screen .player-hand {
+        padding-bottom: 80px !important;
+        margin-bottom: 0 !important;
+      }
+
+      .uno-window:fullscreen .uno-ad-rail,
+      .uno-window:-webkit-full-screen .uno-ad-rail {
+        display: none !important;
+      }
+
+      @media (max-width: 1050px) {
+        .uno-window-body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .uno-ad-rail {
+          padding-top: 0;
+        }
+
+        .uno-ad-card {
+          width: min(100%, 332px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .uno-window {
+          width: calc(100% - 16px);
+          margin-top: 8px;
+          border-radius: 14px;
+        }
+
+        .uno-window-bar {
+          min-height: 44px;
+          padding: 0 10px;
+        }
+
+        .uno-window-body {
+          gap: 10px;
+          padding: 8px;
+        }
+
+        .uno-window-title {
+          gap: 7px;
+          font-size: 0.72rem;
+        }
+
+        .uno-window-action {
+          width: 30px;
+          height: 28px;
+        }
+
+        .uno-game-main .game-container {
+          min-height: 560px;
+          padding: 8px 0 0;
+        }
+      }
     </style>
   </head>
 
@@ -2013,435 +2494,553 @@
     <!-- Skip link for accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Game Header with Controls -->
-    <div
-      class="game-header"
-      role="banner"
-      style="position: relative; top: 0; margin-top: 0"
+    <section
+      class="uno-window"
+      id="unoWindow"
+      aria-label="English UNO game window"
     >
-      <style>
-        .game-header .header-content {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.5rem;
-          padding: 0.4rem 1rem;
-        }
-        .game-header .title-row {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          gap: 0.75rem;
-        }
-        .game-header .home-btn {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          padding: 0.4rem 0.75rem;
-          border-radius: 8px;
-          font-size: 0.8rem;
-          font-weight: 500;
-          background: rgba(255, 255, 255, 0.1);
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          color: white;
-          text-decoration: none;
-          transition: all 0.3s ease;
-        }
-        .game-header .home-btn:hover {
-          background: rgba(255, 255, 255, 0.2);
-          transform: translateY(-2px);
-        }
-        .game-header .game-title {
-          font-size: 1.3rem;
-          font-weight: 700;
-          margin: 0;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-        .game-header .game-controls {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: flex-end;
-          gap: 0.35rem;
-        }
-        .game-header .control-btn {
-          display: flex;
-          align-items: center;
-          gap: 0.3rem;
-          padding: 0.35rem 0.6rem;
-          border-radius: 6px;
-          font-size: 0.75rem;
-          font-weight: 500;
-          transition: all 0.3s ease;
-        }
-        .game-header .control-btn.secondary {
-          background: rgba(255, 255, 255, 0.1);
-          border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .game-header .control-btn:not(.secondary) {
-          background: linear-gradient(135deg, #10b981, #059669);
-          border: none;
-        }
-        .game-header .control-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        .keyboard-hint {
-          font-size: 0.55rem;
-          background: rgba(0, 0, 0, 0.3);
-          padding: 0.1rem 0.25rem;
-          border-radius: 4px;
-          margin-left: 0.15rem;
-        }
-        @media (max-width: 768px) {
-          .game-header .header-content {
-            flex-direction: column;
-            padding: 0.35rem 0.5rem;
-            gap: 0.4rem;
-          }
-          .game-header .title-row {
-            gap: 0.5rem;
-            justify-content: center;
-            width: 100%;
-          }
-          .game-header .game-title {
-            font-size: 1.1rem;
-          }
-          .game-header .home-btn span {
-            display: none;
-          }
-          .game-header .home-btn {
-            padding: 0.35rem;
-            min-width: 36px;
-            min-height: 36px;
-            justify-content: center;
-          }
-          .game-header .game-controls {
-            gap: 0.2rem;
-            justify-content: center;
-          }
-          .game-header .control-btn span {
-            display: none;
-          }
-          .game-header .control-btn {
-            padding: 0.4rem;
-            min-width: 40px;
-            min-height: 40px;
-            justify-content: center;
-          }
-          .keyboard-hint {
-            display: none;
-          }
-        }
-        @media (max-width: 380px) {
-          .game-header .game-title {
-            font-size: 1rem;
-          }
-          .game-header .home-btn,
-          .game-header .control-btn {
-            min-width: 36px;
-            min-height: 36px;
-            font-size: 0.8rem;
-          }
-        }
-      </style>
-      <div class="header-content">
-        <div class="title-row">
-          <a
-            href="../../index.html"
-            class="home-btn"
-            aria-label="Go to home page"
-          >
-            <i class="fas fa-home" aria-hidden="true"></i>
-            <span>Home</span>
-          </a>
-          <h1 class="game-title">🎮 English UNO</h1>
-          <a href="games.html" class="home-btn" aria-label="Go to games page">
-            <i class="fas fa-gamepad" aria-hidden="true"></i>
-            <span>Games</span>
-          </a>
+      <div class="uno-window-bar">
+        <div class="uno-window-title">
+          <span class="uno-window-lights" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          <span>English UNO · Game window</span>
         </div>
-        <div class="game-controls">
+        <div class="uno-window-actions">
           <button
-            class="control-btn"
-            onclick="newGame()"
-            aria-label="Start a new game"
+            class="uno-window-action"
+            id="unoWindowMinimize"
+            type="button"
+            aria-label="Minimize game window"
+            aria-expanded="true"
+            title="Minimize game window"
           >
-            <i class="fas fa-plus" aria-hidden="true"></i>
-            <span>New Game</span>
+            −
           </button>
           <button
-            class="control-btn secondary"
-            onclick="showSettings()"
-            aria-label="Open settings"
+            class="uno-window-action uno-window-maximize"
+            id="unoWindowMaximize"
+            type="button"
+            aria-label="Maximize game window"
+            aria-pressed="false"
+            title="Maximize game window"
           >
-            <i class="fas fa-cog" aria-hidden="true"></i>
-            <span>Settings</span>
-          </button>
-          <button
-            class="control-btn secondary"
-            onclick="showRules()"
-            aria-label="View game rules"
-          >
-            <i class="fas fa-question-circle" aria-hidden="true"></i>
-            <span>Rules</span>
+            ⛶
           </button>
         </div>
       </div>
-    </div>
-
-    <!-- Fullscreen Toggle Button -->
-    <button
-      class="fullscreen-toggle"
-      id="fullscreenToggle"
-      onclick="toggleFullscreen()"
-      aria-label="Toggle fullscreen mode"
-    >
-      <i
-        class="fas fa-expand"
-        id="floatingFullscreenIcon"
-        aria-hidden="true"
-      ></i>
-    </button>
-
-    <!-- Sound Toggle Button -->
-    <button
-      class="sound-toggle"
-      id="soundToggle"
-      onclick="toggleSound()"
-      aria-label="Toggle sound effects"
-    >
-      <i class="fas fa-volume-up" aria-hidden="true"></i>
-    </button>
-
-    <!-- Playable Cards Indicator -->
-    <div class="playable-count" id="playableCount" aria-live="polite"></div>
-
-    <div class="game-container" role="main" id="main-content">
-      <!-- Game Status -->
-      <div class="game-status" role="status" aria-live="polite">
-        <div class="status-item">
-          <div class="status-icon player-icon" aria-hidden="true">
-            <i class="fas fa-user"></i>
-          </div>
-          <div>
-            <div>You</div>
-            <div id="playerCardCount" aria-label="Your card count">7 cards</div>
-            <div
-              id="playerCombo"
-              style="font-size: 0.7rem; color: var(--success-color)"
-              aria-label="Your combo count"
-            >
-              Combo: 0
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="turn-indicator"
-          id="turnIndicator"
-          role="status"
-          aria-live="assertive"
-        >
-          Your Turn
-        </div>
-
-        <div class="status-item">
-          <div class="status-icon computer-icon" aria-hidden="true">
-            <i class="fas fa-robot"></i>
-          </div>
-          <div>
-            <div>Computer</div>
-            <div id="computerCardCount" aria-label="Computer card count">
-              7 cards
-            </div>
-            <div
-              id="difficultyDisplay"
-              style="font-size: 0.7rem; color: var(--warning-color)"
-              aria-label="Computer difficulty level"
-            >
-              Beginner
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Game Board -->
-      <div class="game-board" role="region" aria-label="UNO game board">
-        <!-- Computer Hand -->
-        <div
-          class="computer-hand"
-          id="computerHand"
-          role="region"
-          aria-label="Computer's hand"
-        >
-          <!-- Computer cards will be generated here -->
-        </div>
-
-        <!-- Draw Deck -->
-        <div class="deck-area">
+      <div class="uno-window-body" id="unoWindowBody">
+        <div class="uno-game-main">
+          <!-- Game Header with Controls -->
           <div
-            class="draw-deck"
-            onclick="drawCard()"
-            role="button"
-            tabindex="0"
-            aria-label="Draw a card from deck"
-            onkeypress="
-              if (event.key === 'Enter' || event.key === ' ') drawCard();
-            "
+            class="game-header"
+            role="banner"
+            style="position: relative; top: 0; margin-top: 0"
           >
-            <div class="card card-back">
-              <div class="card-number">UNO</div>
-              <div class="card-icon">
-                <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <style>
+              .game-header .header-content {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                padding: 0.4rem 1rem;
+              }
+              .game-header .title-row {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 0.75rem;
+              }
+              .game-header .home-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.4rem 0.75rem;
+                border-radius: 8px;
+                font-size: 0.8rem;
+                font-weight: 500;
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s ease;
+              }
+              .game-header .home-btn:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateY(-2px);
+              }
+              .game-header .game-title {
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+              }
+              .game-header .game-controls {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 0.35rem;
+              }
+              .game-header .control-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.3rem;
+                padding: 0.35rem 0.6rem;
+                border-radius: 6px;
+                font-size: 0.75rem;
+                font-weight: 500;
+                transition: all 0.3s ease;
+              }
+              .game-header .control-btn.secondary {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+              }
+              .game-header .control-btn:not(.secondary) {
+                background: linear-gradient(135deg, #10b981, #059669);
+                border: none;
+              }
+              .game-header .control-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+              }
+              .keyboard-hint {
+                font-size: 0.55rem;
+                background: rgba(0, 0, 0, 0.3);
+                padding: 0.1rem 0.25rem;
+                border-radius: 4px;
+                margin-left: 0.15rem;
+              }
+              @media (max-width: 768px) {
+                .game-header .header-content {
+                  flex-direction: column;
+                  padding: 0.35rem 0.5rem;
+                  gap: 0.4rem;
+                }
+                .game-header .title-row {
+                  gap: 0.5rem;
+                  justify-content: center;
+                  width: 100%;
+                }
+                .game-header .game-title {
+                  font-size: 1.1rem;
+                }
+                .game-header .home-btn span {
+                  display: none;
+                }
+                .game-header .home-btn {
+                  padding: 0.35rem;
+                  min-width: 36px;
+                  min-height: 36px;
+                  justify-content: center;
+                }
+                .game-header .game-controls {
+                  gap: 0.2rem;
+                  justify-content: center;
+                }
+                .game-header .control-btn span {
+                  display: none;
+                }
+                .game-header .control-btn {
+                  padding: 0.4rem;
+                  min-width: 40px;
+                  min-height: 40px;
+                  justify-content: center;
+                }
+                .keyboard-hint {
+                  display: none;
+                }
+              }
+              @media (max-width: 380px) {
+                .game-header .game-title {
+                  font-size: 1rem;
+                }
+                .game-header .home-btn,
+                .game-header .control-btn {
+                  min-width: 36px;
+                  min-height: 36px;
+                  font-size: 0.8rem;
+                }
+              }
+            </style>
+            <div class="header-content">
+              <div class="title-row">
+                <a
+                  href="../../index.html"
+                  class="home-btn"
+                  aria-label="Go to home page"
+                >
+                  <i class="fas fa-home" aria-hidden="true"></i>
+                  <span>Home</span>
+                </a>
+                <h1 class="game-title">🎮 English UNO</h1>
+                <a
+                  href="../games.html"
+                  class="home-btn"
+                  aria-label="Go to games page"
+                >
+                  <i class="fas fa-gamepad" aria-hidden="true"></i>
+                  <span>Games</span>
+                </a>
+              </div>
+              <div class="game-controls">
+                <button
+                  class="control-btn"
+                  onclick="newGame()"
+                  aria-label="Start a new game"
+                >
+                  <i class="fas fa-plus" aria-hidden="true"></i>
+                  <span>New Game</span>
+                </button>
+                <button
+                  class="control-btn secondary"
+                  onclick="showSettings()"
+                  aria-label="Open settings"
+                >
+                  <i class="fas fa-cog" aria-hidden="true"></i>
+                  <span>Settings</span>
+                </button>
+                <button
+                  class="control-btn secondary"
+                  onclick="showRules()"
+                  aria-label="View game rules"
+                >
+                  <i class="fas fa-question-circle" aria-hidden="true"></i>
+                  <span>Rules</span>
+                </button>
               </div>
             </div>
-            <div class="card card-back"></div>
-            <div class="card card-back"></div>
           </div>
-          <div class="game-stats" aria-live="polite">
-            <div>Draw Pile</div>
-            <div id="deckCount">Cards: 94</div>
-          </div>
-        </div>
 
-        <!-- Center Area -->
-        <div class="center-area">
-          <div
-            class="card current-card"
-            id="currentCard"
-            role="img"
-            aria-label="Current card in play"
+          <!-- Fullscreen Toggle Button -->
+          <button
+            class="fullscreen-toggle"
+            id="fullscreenToggle"
+            onclick="toggleFullscreen()"
+            aria-label="Toggle fullscreen mode"
           >
-            <!-- Current card will be displayed here -->
-          </div>
-          <div class="game-stats" aria-live="polite">
-            <div>Current Card</div>
-            <div id="currentColor">Color: Red</div>
-          </div>
-        </div>
+            <i
+              class="fas fa-expand"
+              id="floatingFullscreenIcon"
+              aria-hidden="true"
+            ></i>
+          </button>
 
-        <!-- Action Area -->
-        <div class="action-area">
-          <style>
-            .action-area {
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              gap: 0.75rem;
-            }
-            .action-buttons {
-              display: flex;
-              gap: 0.75rem;
-              flex-wrap: wrap;
-              justify-content: center;
-            }
-            .action-btn {
-              display: flex;
-              align-items: center;
-              gap: 0.5rem;
-              padding: 0.75rem 1.25rem;
-              border: none;
-              border-radius: 12px;
-              font-weight: 600;
-              font-size: 0.9rem;
-              cursor: pointer;
-              transition: all 0.3s ease;
-              min-height: 48px;
-              touch-action: manipulation;
-              -webkit-tap-highlight-color: transparent;
-            }
-            .draw-btn {
-              background: linear-gradient(135deg, #3b82f6, #2563eb);
-              color: white;
-              box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
-            }
-            .draw-btn:hover:not(:disabled) {
-              transform: translateY(-3px);
-              box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
-            }
-            .draw-btn:active:not(:disabled) {
-              transform: scale(0.98);
-            }
-            .draw-btn:disabled {
-              opacity: 0.5;
-              cursor: not-allowed;
-              transform: none;
-            }
-            .draw-btn .keyboard-hint {
-              font-size: 0.6rem;
-              background: rgba(255, 255, 255, 0.2);
-              padding: 0.15rem 0.4rem;
-              border-radius: 4px;
-              margin-left: 0.3rem;
-            }
-            @media (max-width: 768px) {
-              .action-area {
-                gap: 0.5rem;
-              }
-              .action-buttons {
-                gap: 0.5rem;
-              }
-              .action-btn {
-                padding: 0.6rem 1rem;
-                font-size: 0.85rem;
-                min-height: 44px;
-              }
-              .draw-btn .keyboard-hint {
-                display: none;
-              }
-            }
-            @media (max-width: 380px) {
-              .action-btn {
-                padding: 0.5rem 0.8rem;
-                font-size: 0.8rem;
-              }
-            }
-          </style>
-          <div class="action-buttons">
-            <button
-              class="action-btn draw-btn"
-              id="drawBtn"
-              onclick="drawCard()"
-              aria-label="Draw a card"
-            >
-              <i class="fas fa-plus" aria-hidden="true"></i>
-              Draw Card
-              <span class="keyboard-hint">D</span>
-            </button>
-            <button
-              class="action-btn uno-btn"
-              id="unoBtn"
-              onclick="callUno()"
-              style="display: none"
-              aria-label="Call UNO when you have one card left"
-            >
-              <i class="fas fa-exclamation" aria-hidden="true"></i>
-              UNO!
-              <span class="keyboard-hint" style="background: rgba(0, 0, 0, 0.2)"
-                >U</span
+          <!-- Sound Toggle Button -->
+          <button
+            class="sound-toggle"
+            id="soundToggle"
+            onclick="toggleSound()"
+            aria-label="Toggle sound effects"
+          >
+            <i class="fas fa-volume-up" aria-hidden="true"></i>
+          </button>
+
+          <!-- Playable Cards Indicator -->
+          <div
+            class="playable-count"
+            id="playableCount"
+            aria-live="polite"
+          ></div>
+
+          <div class="game-container" role="main" id="main-content">
+            <!-- Game Status -->
+            <div class="game-status" role="status" aria-live="polite">
+              <div class="status-item">
+                <div class="status-icon player-icon" aria-hidden="true">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <div>You</div>
+                  <div id="playerCardCount" aria-label="Your card count">
+                    7 cards
+                  </div>
+                  <div
+                    id="playerCombo"
+                    style="font-size: 0.7rem; color: var(--success-color)"
+                    aria-label="Your combo count"
+                  >
+                    Combo: 0
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="turn-indicator"
+                id="turnIndicator"
+                role="status"
+                aria-live="assertive"
               >
-            </button>
-          </div>
-          <div class="game-stats" aria-live="polite">
-            <div id="gameTimer">Time: 0:00</div>
-            <div id="moveCount">Moves: 0</div>
-          </div>
-        </div>
+                Your Turn
+              </div>
 
-        <!-- Player Hand -->
-        <div
-          class="player-hand"
-          id="playerHand"
-          role="region"
-          aria-label="Your hand"
-        >
-          <!-- Player cards will be generated here -->
+              <div class="status-item">
+                <div class="status-icon computer-icon" aria-hidden="true">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <div>Computer</div>
+                  <div id="computerCardCount" aria-label="Computer card count">
+                    7 cards
+                  </div>
+                  <div
+                    id="difficultyDisplay"
+                    style="font-size: 0.7rem; color: var(--warning-color)"
+                    aria-label="Computer difficulty level"
+                  >
+                    Beginner
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board" role="region" aria-label="UNO game board">
+              <!-- Computer Hand -->
+              <div
+                class="computer-hand"
+                id="computerHand"
+                role="region"
+                aria-label="Computer's hand"
+              >
+                <!-- Computer cards will be generated here -->
+              </div>
+
+              <!-- Draw Deck -->
+              <div class="deck-area">
+                <div
+                  class="draw-deck"
+                  onclick="drawCard()"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Draw a card from deck"
+                  onkeypress="
+                    if (event.key === 'Enter' || event.key === ' ') drawCard();
+                  "
+                >
+                  <div class="card card-back">
+                    <div class="card-number">UNO</div>
+                    <div class="card-icon">
+                      <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                  <div class="card card-back"></div>
+                  <div class="card card-back"></div>
+                </div>
+                <div class="game-stats" aria-live="polite">
+                  <div>Draw Pile</div>
+                  <div id="deckCount">Cards: 94</div>
+                </div>
+              </div>
+
+              <!-- Center Area -->
+              <div class="center-area">
+                <div
+                  class="card current-card"
+                  id="currentCard"
+                  role="img"
+                  aria-label="Current card in play"
+                >
+                  <!-- Current card will be displayed here -->
+                </div>
+                <div class="game-stats" aria-live="polite">
+                  <div>Current Card</div>
+                  <div id="currentColor">Color: Red</div>
+                </div>
+              </div>
+
+              <!-- Action Area -->
+              <div class="action-area">
+                <style>
+                  .action-area {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.75rem;
+                  }
+                  .action-buttons {
+                    display: flex;
+                    gap: 0.75rem;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                  }
+                  .action-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    padding: 0.75rem 1.25rem;
+                    border: none;
+                    border-radius: 12px;
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    min-height: 48px;
+                    touch-action: manipulation;
+                    -webkit-tap-highlight-color: transparent;
+                  }
+                  .draw-btn {
+                    background: linear-gradient(135deg, #3b82f6, #2563eb);
+                    color: white;
+                    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+                  }
+                  .draw-btn:hover:not(:disabled) {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+                  }
+                  .draw-btn:active:not(:disabled) {
+                    transform: scale(0.98);
+                  }
+                  .draw-btn:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                    transform: none;
+                  }
+                  .draw-btn .keyboard-hint {
+                    font-size: 0.6rem;
+                    background: rgba(255, 255, 255, 0.2);
+                    padding: 0.15rem 0.4rem;
+                    border-radius: 4px;
+                    margin-left: 0.3rem;
+                  }
+                  @media (max-width: 768px) {
+                    .action-area {
+                      gap: 0.5rem;
+                    }
+                    .action-buttons {
+                      gap: 0.5rem;
+                    }
+                    .action-btn {
+                      padding: 0.6rem 1rem;
+                      font-size: 0.85rem;
+                      min-height: 44px;
+                    }
+                    .draw-btn .keyboard-hint {
+                      display: none;
+                    }
+                  }
+                  @media (max-width: 380px) {
+                    .action-btn {
+                      padding: 0.5rem 0.8rem;
+                      font-size: 0.8rem;
+                    }
+                  }
+                </style>
+                <div class="action-buttons">
+                  <button
+                    class="action-btn draw-btn"
+                    id="drawBtn"
+                    onclick="drawCard()"
+                    aria-label="Draw a card"
+                  >
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    Draw Card
+                    <span class="keyboard-hint">D</span>
+                  </button>
+                  <button
+                    class="action-btn uno-btn"
+                    id="unoBtn"
+                    onclick="callUno()"
+                    style="display: none"
+                    aria-label="Call UNO when you have one card left"
+                  >
+                    <i class="fas fa-exclamation" aria-hidden="true"></i>
+                    UNO!
+                    <span
+                      class="keyboard-hint"
+                      style="background: rgba(0, 0, 0, 0.2)"
+                      >U</span
+                    >
+                  </button>
+                </div>
+                <div class="game-stats" aria-live="polite">
+                  <div id="gameTimer">Time: 0:00</div>
+                  <div id="moveCount">Moves: 0</div>
+                </div>
+              </div>
+
+              <!-- Player Hand -->
+              <div
+                class="player-hand"
+                id="playerHand"
+                role="region"
+                aria-label="Your hand"
+              >
+                <!-- Player cards will be generated here -->
+              </div>
+            </div>
+          </div>
         </div>
+        <aside class="uno-ad-rail in-game-ad" aria-label="Advertisement">
+          <div class="uno-ad-card">
+            <span class="uno-ad-label">Advertisement</span>
+            <ins
+              class="adsbygoogle"
+              style="display: inline-block; width: 300px; height: 250px"
+              data-ad-client="ca-pub-2456627863532019"
+              data-ad-slot="9319754067"
+            ></ins>
+          </div>
+        </aside>
       </div>
-    </div>
+    </section>
+
+    <script>
+      (() => {
+        const windowElement = document.getElementById("unoWindow");
+        const minimizeButton = document.getElementById("unoWindowMinimize");
+        const maximizeButton = document.getElementById("unoWindowMaximize");
+
+        minimizeButton.addEventListener("click", () => {
+          const minimized = windowElement.classList.toggle("is-minimized");
+          minimizeButton.setAttribute("aria-expanded", String(!minimized));
+          minimizeButton.setAttribute(
+            "aria-label",
+            minimized ? "Restore game window" : "Minimize game window",
+          );
+          minimizeButton.title = minimized
+            ? "Restore game window"
+            : "Minimize game window";
+          minimizeButton.textContent = minimized ? "＋" : "−";
+        });
+
+        maximizeButton.addEventListener("click", () => {
+          const maximized = windowElement.classList.toggle("is-maximized");
+          windowElement.classList.remove("is-minimized");
+          document.body.classList.toggle("uno-window-maximized", maximized);
+          document.documentElement.classList.toggle(
+            "uno-window-maximized",
+            maximized,
+          );
+          minimizeButton.setAttribute("aria-expanded", "true");
+          minimizeButton.setAttribute("aria-label", "Minimize game window");
+          minimizeButton.title = "Minimize game window";
+          minimizeButton.textContent = "−";
+          maximizeButton.setAttribute("aria-pressed", String(maximized));
+          maximizeButton.setAttribute(
+            "aria-label",
+            maximized ? "Restore game window" : "Maximize game window",
+          );
+          maximizeButton.title = maximized
+            ? "Restore game window"
+            : "Maximize game window";
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll(".adsbygoogle").forEach((adUnit) => {
+            if (!adUnit.dataset.adsbygoogleStatus) {
+              try {
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
+              } catch (error) {
+                console.warn("UNO ad could not be initialized.", error);
+              }
+            }
+          });
+        });
+      })();
+    </script>
 
     <!-- Color Picker Modal -->
     <div
@@ -2632,6 +3231,8 @@
     </div>
 
     <script>
+      let gameTimerInterval = null;
+
       // Game State
       let gameState = {
         playerHand: [],
@@ -3099,6 +3700,13 @@
           return;
         }
 
+        if (
+          e.target instanceof Element &&
+          e.target.closest("input, textarea, select, [contenteditable='true']")
+        ) {
+          return;
+        }
+
         // Number keys 1-4 for color selection when picker is open
         if (["1", "2", "3", "4"].includes(e.key)) {
           const colorPicker = document.getElementById("colorPicker");
@@ -3247,6 +3855,9 @@
 
       // Initialize game
       function initGame() {
+        window.eslGameAnalytics?.start("uno_word_challenge", {
+          game_name: "UNO Word Challenge",
+        });
         gameState.gameStartTime = Date.now();
         gameState.moveCount = 0;
         createDeck();
@@ -4146,10 +4757,18 @@
 
       // End game
       function endGame(playerWon) {
+        if (gameState.gameOver) return;
         gameState.gameOver = true;
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = null;
         gameState.stats.gamesPlayed++;
 
         const gameTime = Date.now() - gameState.gameStartTime;
+        window.eslGameAnalytics?.complete("uno_word_challenge", {
+          outcome: playerWon ? "win" : "loss",
+          duration_seconds: Math.round(gameTime / 1000),
+          move_count: gameState.moveCount,
+        });
 
         if (playerWon) {
           gameState.stats.gamesWon++;
@@ -4279,7 +4898,8 @@
 
       // Game timer
       function startGameTimer() {
-        setInterval(() => {
+        clearInterval(gameTimerInterval);
+        gameTimerInterval = setInterval(() => {
           if (!gameState.gameOver && gameState.gameStartTime) {
             const elapsed = Date.now() - gameState.gameStartTime;
             const minutes = Math.floor(elapsed / 60000);
@@ -4427,7 +5047,8 @@
       function toggleFullscreen() {
         if (!document.fullscreenElement && !document.webkitFullscreenElement) {
           // Enter fullscreen
-          const elem = document.documentElement;
+          const elem =
+            document.getElementById("unoWindow") || document.documentElement;
           if (elem.requestFullscreen) {
             elem.requestFullscreen();
           } else if (elem.webkitRequestFullscreen) {
@@ -5616,21 +6237,6 @@
         );
       });
 
-      // Keyboard shortcuts
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          if (gameState.playerTurn && !gameState.gameOver) {
-            drawCard();
-          }
-        } else if (e.key === "u" || e.key === "U") {
-          if (gameState.playerHand.length === 1) {
-            callUno();
-          }
-        } else if (e.key === "n" || e.key === "N") {
-          newGame();
-        }
-      });
-
       // Prevent context menu on cards
       document.addEventListener("contextmenu", (e) => {
         if (e.target.classList.contains("card")) {
@@ -5639,48 +6245,76 @@
       });
     </script>
 
-    <!-- Discover More Games Section -->
-    <div class="discover-more-section">
-      <h2>Discover More Games</h2>
-      <div class="discover-games-grid">
-        <!-- Left Game Box -->
-        <div class="discover-game-box">
-          <div
-            class="discover-game-image"
-            style="
-              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            "
-          >
-            <i
-              class="fas fa-puzzle-piece"
-              style="font-size: 3rem; color: white"
-            ></i>
-          </div>
-          <h3>Word Puzzle Master</h3>
-          <p>Test your vocabulary and spelling skills</p>
-          <a href="pictionary.html" class="discover-game-link">
-            <i class="fas fa-play"></i> Play Now
-          </a>
-        </div>
+    <section class="uno-bottom-ad-section" aria-label="Advertisement">
+      <span class="uno-bottom-ad-label">Advertisement</span>
+      <ins
+        class="adsbygoogle"
+        style="display: block; min-height: 90px"
+        data-ad-client="ca-pub-2456627863532019"
+        data-ad-slot="2586206204"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+    </section>
 
-        <!-- Right Game Box -->
-        <div class="discover-game-box">
-          <div
-            class="discover-game-image"
-            style="
-              background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            "
-          >
-            <i class="fas fa-fire" style="font-size: 3rem; color: white"></i>
-          </div>
-          <h3>Quick Quiz Challenge</h3>
-          <p>Answer fast and climb the leaderboard</p>
-          <a href="quizchamp.html" class="discover-game-link">
-            <i class="fas fa-play"></i> Play Now
-          </a>
+    <section class="uno-discover-section" aria-labelledby="unoDiscoverTitle">
+      <div class="uno-discover-heading">
+        <div>
+          <h2 id="unoDiscoverTitle">More games to explore</h2>
+          <p>Keep practicing English with another quick game.</p>
         </div>
+        <a class="uno-discover-all" href="../games.html"
+          >All games <span aria-hidden="true">→</span></a
+        >
       </div>
-    </div>
+      <nav class="uno-discover-grid" aria-label="More English games">
+        <a class="uno-game-card" href="../crossword/play.html">
+          <img
+            src="../forbiddenword/image%20copy.png"
+            alt="Crossword puzzle game"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="uno-game-card-title">Quick English Crossword</span>
+        </a>
+        <a class="uno-game-card" href="../forbiddenword/play.html">
+          <img
+            src="../forbiddenword/image.png"
+            alt="Forbidden Word speaking game"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="uno-game-card-title">Forbidden Word</span>
+        </a>
+        <a class="uno-game-card" href="../colourmagic/play.html">
+          <img
+            src="../colourmagic/cover.png"
+            alt="Colour Magic game"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="uno-game-card-title">Colour Magic</span>
+        </a>
+        <a class="uno-game-card" href="../charades/play.html">
+          <img
+            src="../charades/image.png"
+            alt="English Charades game"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="uno-game-card-title">Charades</span>
+        </a>
+        <a class="uno-game-card" href="../snake/play.html">
+          <img
+            src="../snake/image%20copy.png"
+            alt="Snake ESL game"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="uno-game-card-title">Snake ESL</span>
+        </a>
+      </nav>
+    </section>
 
     <footer class="game-footer">
       <style>
@@ -5755,7 +6389,7 @@
       <div style="max-width: 1200px; margin: 0 auto">
         <div class="footer-links">
           <a href="../../index.html"><i class="fas fa-home"></i> Home</a>
-          <a href="games.html"><i class="fas fa-gamepad"></i> More Games</a>
+          <a href="../games.html"><i class="fas fa-gamepad"></i> More Games</a>
           <a href="../../resources/english/grammar.html"
             ><i class="fas fa-book"></i> Learn English</a
           >

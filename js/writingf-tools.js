@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 // ===== WRITING TOOLS & INTERACTIVE UTILITIES =====
 
 // ===== THESIS STATEMENT BUILDER =====
@@ -13,43 +13,72 @@ function initThesisBuilder() {
 }
 
 function generateThesis() {
-  const topic = document.getElementById("thesisTopic")?.value || "";
-  const position = document.getElementById("thesisPosition")?.value || "";
+  const topic = document.getElementById("thesisTopic")?.value.trim() || "";
+  const position =
+    document.getElementById("thesisPosition")?.value.trim() || "";
   const reasons =
     document
       .getElementById("thesisReasons")
       ?.value.split("\n")
-      .filter((r) => r.trim()) || [];
+      .map((reason) => reason.trim())
+      .filter(Boolean) || [];
 
-  if (!topic || !position || reasons.length === 0) {
-    alert("Please fill in all fields");
+  if (
+    !topic ||
+    !position ||
+    reasons.length === 0 ||
+    topic.length > 300 ||
+    position.length > 300 ||
+    reasons.length > 8 ||
+    reasons.some((reason) => reason.length > 300)
+  ) {
+    alert(
+      "Please complete all fields and keep each entry within the stated limits.",
+    );
     return;
   }
 
   const reasonList = reasons
-    .map((r, i) => `${String.fromCharCode(97 + i)}) ${r.trim()}`)
+    .map((reason, i) => `${String.fromCharCode(97 + i)}) ${reason}`)
     .join(", ");
   const thesis = `${position} regarding ${topic} because ${reasonList}.`;
 
   const output = document.getElementById("thesisOutput");
   if (output) {
-    output.innerHTML = `
-      <div class="generated-output">
-        <div class="output-label">Generated Thesis Statement:</div>
-        <div class="output-text">"${thesis}"</div>
-        <div class="output-tips">
-          <strong>Tips:</strong>
-          <ul>
-            <li>Make sure your thesis is specific and debatable</li>
-            <li>It should preview your main arguments</li>
-            <li>Revise for clarity and conciseness</li>
-          </ul>
-        </div>
-        <button class="btn-copy" onclick="copyToClipboard('${thesis.replace(/"/g, "&quot;")}')">
-          <i class="fas fa-copy"></i> Copy
-        </button>
-      </div>
-    `;
+    const result = document.createElement("div");
+    result.className = "generated-output";
+
+    const label = document.createElement("div");
+    label.className = "output-label";
+    label.textContent = "Generated Thesis Statement:";
+    const text = document.createElement("div");
+    text.className = "output-text";
+    text.textContent = `“${thesis}”`;
+
+    const tips = document.createElement("div");
+    tips.className = "output-tips";
+    const tipsTitle = document.createElement("strong");
+    tipsTitle.textContent = "Tips:";
+    const tipsList = document.createElement("ul");
+    [
+      "Make sure your thesis is specific and debatable",
+      "It should preview your main arguments",
+      "Revise for clarity and conciseness",
+    ].forEach((tip) => {
+      const item = document.createElement("li");
+      item.textContent = tip;
+      tipsList.appendChild(item);
+    });
+    tips.append(tipsTitle, tipsList);
+
+    const copyButton = document.createElement("button");
+    copyButton.type = "button";
+    copyButton.className = "btn-copy";
+    copyButton.textContent = "Copy";
+    copyButton.addEventListener("click", () => copyToClipboard(thesis));
+
+    result.append(label, text, tips, copyButton);
+    output.replaceChildren(result);
   }
 }
 
@@ -141,16 +170,28 @@ function initTemplateGenerator() {
 
 function generateTemplate() {
   const essayType = document.getElementById("essayType")?.value || "";
-  const topic = document.getElementById("templateTopic")?.value || "";
-  const thesis = document.getElementById("templateThesis")?.value || "";
+  const topic = document.getElementById("templateTopic")?.value.trim() || "";
+  const thesis = document.getElementById("templateThesis")?.value.trim() || "";
   const points =
     document
       .getElementById("templatePoints")
       ?.value.split("\n")
-      .filter((p) => p.trim()) || [];
+      .map((point) => point.trim())
+      .filter(Boolean) || [];
 
-  if (!essayType || !topic || !thesis || points.length === 0) {
-    alert("Please fill in all fields");
+  if (
+    !["argumentative", "analytical", "narrative"].includes(essayType) ||
+    !topic ||
+    !thesis ||
+    points.length === 0 ||
+    topic.length > 500 ||
+    thesis.length > 500 ||
+    points.length > 8 ||
+    points.some((point) => point.length > 300)
+  ) {
+    alert(
+      "Please complete all fields and keep each entry within the stated limits.",
+    );
     return;
   }
 
@@ -240,27 +281,27 @@ V. Conclusion
   const template = templates[essayType] || templates.argumentative;
   const output = document.getElementById("templateOutput");
   if (output) {
-    output.innerHTML = `
-      <div class="template-outline">
-        <div class="template-label">Essay Outline Template:</div>
-        <pre class="template-text">${template}</pre>
-        <button class="btn-copy" onclick="copyToClipboard(${JSON.stringify(template).replace(/"/g, "&quot;")})">
-          <i class="fas fa-copy"></i> Copy Template
-        </button>
-      </div>
-    `;
+    const result = document.createElement("div");
+    result.className = "template-outline";
+    const label = document.createElement("div");
+    label.className = "template-label";
+    label.textContent = "Essay Outline Template:";
+    const pre = document.createElement("pre");
+    pre.className = "template-text";
+    pre.textContent = template;
+    const copyButton = document.createElement("button");
+    copyButton.type = "button";
+    copyButton.className = "btn-copy";
+    copyButton.textContent = "Copy Template";
+    copyButton.addEventListener("click", () => copyToClipboard(template));
+    result.append(label, pre, copyButton);
+    output.replaceChildren(result);
   }
 }
 
 // ===== UTILITY FUNCTIONS =====
 function copyToClipboard(text) {
-  // Remove HTML entities for copying
-  const decoded = text
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-  navigator.clipboard.writeText(decoded).then(() => {
+  navigator.clipboard.writeText(text).then(() => {
     alert("Copied to clipboard!");
   });
 }

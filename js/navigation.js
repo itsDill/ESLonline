@@ -17,6 +17,16 @@ if (document.readyState === "loading") {
 }
 
 function initializeNavigation() {
+  const headerStylesheet = document.querySelector(
+    'link[rel="stylesheet"][href*="header-consolidated.css"], link[rel="stylesheet"][href*="header.css"]',
+  );
+  if (headerStylesheet) {
+    headerStylesheet.href = new URL(
+      "/css/header-consolidated.css?v=20261124-downloads",
+      window.location.origin,
+    ).href;
+  }
+
   // Function to completely reset mobile navigation
   function resetMobileNavigation() {
     // Clear any body classes
@@ -80,6 +90,34 @@ function initializeNavigation() {
   // Mobile menu functionality - CRITICAL SECTION
   const mobileToggle = document.getElementById("mobileToggle");
   const navLinks = document.getElementById("navLinks");
+  const hasDownloadsLink = [
+    ...(navLinks?.querySelectorAll("a[href]") || []),
+  ].some((link) => {
+    const linkPath = new URL(link.href, window.location.href).pathname.replace(
+      /\/+$/,
+      "",
+    );
+    return linkPath === "/downloads" || linkPath === "/downloads/index.html";
+  });
+  if (navLinks && !hasDownloadsLink) {
+    const resourceLink = navLinks.querySelector(
+      'a[href*="resources/index.html"]',
+    );
+    const blogLink = navLinks.querySelector(
+      'a[href*="/blog.html"], a[href="blog.html"]',
+    );
+    const pathDepth = Math.max(
+      0,
+      window.location.pathname.split("/").filter(Boolean).length - 1,
+    );
+    const downloadsItem = document.createElement("li");
+    downloadsItem.className = "nav-item";
+    downloadsItem.setAttribute("role", "none");
+    downloadsItem.innerHTML = `<a href="${"../".repeat(pathDepth)}downloads/index.html" class="nav-link" role="menuitem"><i class="fas fa-download" aria-hidden="true"></i> Downloads</a>`;
+    const insertionPoint =
+      resourceLink?.closest(".nav-item") || blogLink?.closest(".nav-item");
+    if (insertionPoint) insertionPoint.after(downloadsItem);
+  }
   const navItems = document.querySelectorAll(".nav-item");
 
   if (mobileToggle && navLinks) {
@@ -174,7 +212,7 @@ function initializeNavigation() {
           // Only handle dropdown links (with chevron)
           if (!freshChevron) return;
 
-          const isMobile = window.innerWidth <= 768;
+          const isMobile = window.innerWidth <= 1024;
 
           // Only prevent default and handle clicks on mobile
           if (isMobile) {
@@ -232,7 +270,7 @@ function initializeNavigation() {
 
     // Close menu when clicking outside - MOBILE ONLY
     document.addEventListener("click", function (e) {
-      const isMobile = window.innerWidth <= 768;
+      const isMobile = window.innerWidth <= 1024;
 
       // Only handle clicks outside on mobile
       if (isMobile) {
@@ -250,7 +288,7 @@ function initializeNavigation() {
 
     // Handle window resize
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 768 && isMenuOpen) {
+      if (window.innerWidth > 1024 && isMenuOpen) {
         closeMenu();
       }
     });
@@ -294,7 +332,7 @@ function initializeNavigation() {
         const dropdownLinks = dropdown.querySelectorAll("a");
         dropdownLinks.forEach((dropdownLink) => {
           dropdownLink.addEventListener("click", function (e) {
-            if (window.innerWidth <= 768 && isMenuOpen) {
+            if (window.innerWidth <= 1024 && isMenuOpen) {
               // Allow navigation but close menu after a small delay
               setTimeout(() => {
                 closeMenu();

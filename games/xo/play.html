@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="/js/site-telemetry.js" defer></script>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2456627863532019"
@@ -569,12 +570,13 @@
     <a href="#main-game" class="xo-skip-link">Skip to game</a>
     <header class="game-nav-header" role="banner">
       <nav class="nav-left" aria-label="Game navigation">
-        <a href="../../index.html" class="nav-btn" aria-label="Go to home page">
-          <i class="fas fa-home" aria-hidden="true"></i><span>Home</span>
-        </a>
-        <a href="../games.html" class="nav-btn" aria-label="Go to all games">
-          <i class="fas fa-gamepad" aria-hidden="true"></i><span>Games</span>
-        </a>
+        <a href="../../index.html" class="nav-btn"
+          ><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a
+        >
+        <a href="../games.html" class="nav-btn"
+          ><i class="fas fa-gamepad" aria-hidden="true"></i
+          ><span>Games</span></a
+        >
       </nav>
       <div class="game-title">
         <i class="fas fa-hashtag" aria-hidden="true"></i> XO Vocabulary
@@ -582,7 +584,7 @@
       </div>
     </header>
 
-    <div class="xo-page-shell">
+    <div class="xo-page-shell" id="xoFullscreenArea">
       <div class="xo-game-layout">
         <main
           class="game-container"
@@ -591,7 +593,9 @@
         >
           <div class="header">
             <h1>❌⭕ XO</h1>
-            <p>Answer English questions to mark your spots and win!</p>
+            <p id="gameIntro">
+              Answer English questions to mark your spots and win!
+            </p>
           </div>
 
           <div class="game-area">
@@ -599,24 +603,62 @@
             <div class="setup-screen" id="setupScreen">
               <h2>🎮 Prepare for Battle</h2>
 
+              <div class="setup-section">
+                <h3>Choose Game Mode</h3>
+                <div class="setup-buttons mode-buttons" id="modeButtons">
+                  <button
+                    class="setup-btn selected"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="selectMode('vocabulary', this)"
+                  >
+                    📚 Vocabulary Challenge<br /><span class="difficulty-label"
+                      >Answer a question before each move</span
+                    >
+                  </button>
+                  <button
+                    class="setup-btn"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="selectMode('classic', this)"
+                  >
+                    🎮 Classic XO<br /><span class="difficulty-label"
+                      >Play normally—no questions</span
+                    >
+                  </button>
+                </div>
+              </div>
+
               <!-- Difficulty Selection -->
               <div class="setup-section">
                 <h3>Select Difficulty</h3>
                 <div class="setup-buttons" id="difficultyButtons">
-                  <button class="setup-btn" onclick="selectDifficulty('easy')">
+                  <button
+                    class="setup-btn"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="selectDifficulty('easy', this)"
+                  >
                     ⭐ Easy<br /><span class="difficulty-label"
                       >Computer plays slower</span
                     >
                   </button>
                   <button
                     class="setup-btn selected"
-                    onclick="selectDifficulty('medium')"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="selectDifficulty('medium', this)"
                   >
                     ⭐⭐ Medium<br /><span class="difficulty-label"
                       >Balanced play</span
                     >
                   </button>
-                  <button class="setup-btn" onclick="selectDifficulty('hard')">
+                  <button
+                    class="setup-btn"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="selectDifficulty('hard', this)"
+                  >
                     ⭐⭐⭐ Hard<br /><span class="difficulty-label"
                       >Computer plays smart</span
                     >
@@ -628,12 +670,22 @@
               <div class="setup-section">
                 <h3>Choose Your Mark</h3>
                 <div class="setup-buttons" id="markButtons">
-                  <button class="setup-btn selected" onclick="selectMark('x')">
+                  <button
+                    class="setup-btn selected"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="selectMark('x', this)"
+                  >
                     ✅ X<br /><span class="difficulty-label"
                       >Play as X (first)</span
                     >
                   </button>
-                  <button class="setup-btn" onclick="selectMark('o')">
+                  <button
+                    class="setup-btn"
+                    type="button"
+                    aria-pressed="false"
+                    onclick="selectMark('o', this)"
+                  >
                     ⭕ O<br /><span class="difficulty-label"
                       >Play as O (second)</span
                     >
@@ -656,6 +708,12 @@
                   <div class="value" id="playerMarkDisplay">X</div>
                 </div>
                 <div class="info-box">
+                  <div class="label">Mode</div>
+                  <span class="difficulty-badge" id="modeDisplay"
+                    >Vocabulary</span
+                  >
+                </div>
+                <div class="info-box">
                   <div class="label">Difficulty</div>
                   <span class="difficulty-badge" id="difficultyDisplay"
                     >Medium</span
@@ -668,7 +726,14 @@
               </div>
 
               <!-- Game Status -->
-              <div class="game-status" id="gameStatus">Loading...</div>
+              <div
+                class="game-status"
+                id="gameStatus"
+                role="status"
+                aria-live="polite"
+              >
+                Loading...
+              </div>
 
               <!-- Question Section -->
               <div
@@ -735,37 +800,44 @@
               class="adsbygoogle"
               style="display: inline-block; width: 300px; height: 250px"
               data-ad-client="ca-pub-2456627863532019"
-              data-ad-slot="9319754067"
+              data-ad-slot="4592006104"
             ></ins>
           </div>
         </aside>
       </div>
-
       <section class="xo-bottom-ad" aria-label="Advertisement">
         <span class="xo-ad-label">Advertisement</span>
         <ins
           class="adsbygoogle"
-          style="display: block; min-height: 90px"
+          style="display: block"
           data-ad-client="ca-pub-2456627863532019"
-          data-ad-slot="2586206204"
+          data-ad-slot="8858554177"
           data-ad-format="auto"
           data-full-width-responsive="true"
         ></ins>
       </section>
-
       <footer class="xo-footer">
-        <a href="../../index.html">Home</a>
-        <a href="../games.html">More games</a>
-        <a href="../../privacy.html">Privacy</a>
-        <a href="../../contact.html">Contact</a>
-        <span>© 2026 ESL Fun Online</span>
+        <a href="../../index.html">Home</a><a href="../games.html">More games</a
+        ><a href="../../privacy.html">Privacy</a
+        ><a href="../../contact.html">Contact</a
+        ><span>© 2026 ESL Fun Online</span>
       </footer>
+      <button
+        class="xo-fullscreen-toggle"
+        id="fullscreenToggle"
+        type="button"
+        aria-label="Enter fullscreen"
+        title="Fullscreen"
+      >
+        <i class="fas fa-expand" aria-hidden="true"></i><span>Fullscreen</span>
+      </button>
     </div>
 
     <script src="../../js/game-ads.js"></script>
     <script>
       // Game Configuration
       let gameConfig = {
+        mode: "vocabulary",
         difficulty: "medium",
         playerMark: "X",
         computerMark: "O",
@@ -776,6 +848,8 @@
       let gameActive = true;
       let questionAnswered = false;
       let currentGameStarted = false;
+      let currentTurn = "player";
+      let roundId = 0;
 
       // Statistics
       let stats = {
@@ -969,37 +1043,65 @@
       ];
 
       // Setup functions
-      function selectDifficulty(level) {
+      function selectMode(mode, button) {
+        gameConfig.mode = mode;
+        document.querySelectorAll("#modeButtons .setup-btn").forEach((item) => {
+          item.classList.remove("selected");
+          item.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
+      }
+
+      function selectDifficulty(level, button) {
         gameConfig.difficulty = level;
         document
           .querySelectorAll("#difficultyButtons .setup-btn")
-          .forEach((btn) => btn.classList.remove("selected"));
-        event.target.closest(".setup-btn").classList.add("selected");
+          .forEach((btn) => {
+            btn.classList.remove("selected");
+            btn.setAttribute("aria-pressed", "false");
+          });
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
       }
 
-      function selectMark(mark) {
+      function selectMark(mark, button) {
         gameConfig.playerMark = mark.toUpperCase();
         gameConfig.computerMark = mark.toUpperCase() === "X" ? "O" : "X";
-        document
-          .querySelectorAll("#markButtons .setup-btn")
-          .forEach((btn) => btn.classList.remove("selected"));
-        event.target.closest(".setup-btn").classList.add("selected");
+        document.querySelectorAll("#markButtons .setup-btn").forEach((btn) => {
+          btn.classList.remove("selected");
+          btn.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
       }
 
       function startGame() {
         document.getElementById("setupScreen").style.display = "none";
         document.getElementById("gameScreen").style.display = "block";
         currentGameStarted = true;
+        document.title =
+          gameConfig.mode === "classic"
+            ? "Classic XO - ESL Fun Online"
+            : "XO Vocabulary Challenge - ESL Fun Online";
 
         document.getElementById("playerMarkDisplay").textContent =
           gameConfig.playerMark;
         document.getElementById("difficultyDisplay").textContent =
           difficultyLevels[gameConfig.difficulty].label;
+        document.getElementById("modeDisplay").textContent =
+          gameConfig.mode === "classic" ? "Classic XO" : "Vocabulary";
+        document.getElementById("gameIntro").textContent =
+          gameConfig.mode === "classic"
+            ? "A classic game of tic-tac-toe against the computer."
+            : "Answer English questions to earn each move and win!";
 
         resetGame();
       }
 
       function backToSetup() {
+        roundId++;
+        gameActive = false;
         document.getElementById("setupScreen").style.display = "block";
         document.getElementById("gameScreen").style.display = "none";
         currentGameStarted = false;
@@ -1025,12 +1127,24 @@
         board.innerHTML = "";
 
         gameState.forEach((cell, index) => {
-          const cellEl = document.createElement("div");
+          const cellEl = document.createElement("button");
+          cellEl.type = "button";
           cellEl.className = "cell";
+          cellEl.setAttribute(
+            "aria-label",
+            cell
+              ? `Square ${index + 1}: ${cell}`
+              : `Place your mark in square ${index + 1}`,
+          );
           if (cell) {
             cellEl.classList.add(cell.toLowerCase());
             cellEl.classList.add("placed");
           }
+          cellEl.disabled =
+            !gameActive ||
+            currentTurn !== "player" ||
+            (gameConfig.mode === "vocabulary" && !questionAnswered) ||
+            Boolean(cell);
           cellEl.textContent = cell;
           cellEl.onclick = () => handleCellClick(index);
           board.appendChild(cellEl);
@@ -1039,14 +1153,21 @@
 
       // Handle cell click
       function handleCellClick(index) {
-        if (!gameActive || gameState[index] || !questionAnswered) {
+        if (
+          !gameActive ||
+          gameState[index] ||
+          currentTurn !== "player" ||
+          (gameConfig.mode === "vocabulary" && !questionAnswered)
+        ) {
           return;
         }
 
         // Player makes move
         gameState[index] = gameConfig.playerMark;
         questionAnswered = false;
+        currentTurn = "computer";
         renderBoard();
+        updateStatus();
 
         // Check game state
         if (checkWin(gameConfig.playerMark)) {
@@ -1075,16 +1196,19 @@
 
         // Computer makes move
         const delay = difficultyLevels[gameConfig.difficulty].delay;
+        const activeRound = roundId;
         setTimeout(() => {
+          if (activeRound !== roundId || !gameActive) return;
           computerMove();
         }, delay);
       }
 
       // Computer AI with difficulty-based behavior
       function computerMove() {
+        if (!gameActive || currentTurn !== "computer") return;
         const accuracy = difficultyLevels[gameConfig.difficulty].accuracy;
 
-        // Hard difficulty: play perfectly
+        // Hard difficulty: play perfectly.
         if (gameConfig.difficulty === "hard") {
           const move = findBestMove();
           if (move !== -1) {
@@ -1095,67 +1219,81 @@
           }
         }
 
-        // Medium difficulty: sometimes play perfectly, sometimes random
-        if (gameConfig.difficulty === "medium" && Math.random() < accuracy) {
-          const move = findBestMove();
-          if (move !== -1) {
-            gameState[move] = gameConfig.computerMark;
-            renderBoard();
-            finishComputerMove();
-            return;
-          }
-        }
-
-        // Easy difficulty: mostly random moves
-        for (let i = 0; i < gameState.length; i++) {
-          if (gameState[i] === "") {
-            gameState[i] = gameConfig.computerMark;
-            renderBoard();
-            finishComputerMove();
-            return;
-          }
-        }
+        const available = gameState
+          .map((cell, index) => (cell === "" ? index : -1))
+          .filter((index) => index !== -1);
+        if (!available.length) return;
+        const bestMove = findBestMove();
+        const move =
+          gameConfig.difficulty === "easy" || Math.random() >= accuracy
+            ? available[Math.floor(Math.random() * available.length)]
+            : bestMove;
+        gameState[move] = gameConfig.computerMark;
+        renderBoard();
+        finishComputerMove();
       }
 
-      // Find best move (minimax-inspired)
+      // Find the strongest available move with minimax search.
       function findBestMove() {
-        // Try to win
-        for (let combo of winningCombos) {
-          const [a, b, c] = combo;
+        const board = [...gameState];
+        const scoreBoard = (depth) => {
           if (
-            gameState[a] === gameConfig.computerMark &&
-            gameState[b] === gameConfig.computerMark &&
-            gameState[c] === ""
-          ) {
-            return c;
+            winningCombos.some(
+              ([a, b, c]) =>
+                board[a] === gameConfig.computerMark &&
+                board[b] === gameConfig.computerMark &&
+                board[c] === gameConfig.computerMark,
+            )
+          )
+            return 10 - depth;
+          if (
+            winningCombos.some(
+              ([a, b, c]) =>
+                board[a] === gameConfig.playerMark &&
+                board[b] === gameConfig.playerMark &&
+                board[c] === gameConfig.playerMark,
+            )
+          )
+            return depth - 10;
+          return board.every(Boolean) ? 0 : null;
+        };
+        const search = (isComputerTurn, depth) => {
+          const score = scoreBoard(depth);
+          if (score !== null) return score;
+          let bestScore = isComputerTurn ? -Infinity : Infinity;
+          for (let index = 0; index < board.length; index++) {
+            if (board[index]) continue;
+            board[index] = isComputerTurn
+              ? gameConfig.computerMark
+              : gameConfig.playerMark;
+            const scoreForMove = search(!isComputerTurn, depth + 1);
+            board[index] = "";
+            bestScore = isComputerTurn
+              ? Math.max(bestScore, scoreForMove)
+              : Math.min(bestScore, scoreForMove);
+          }
+          return bestScore;
+        };
+
+        let bestMove = -1;
+        let bestScore = -Infinity;
+        const bestMoves = [];
+        for (let index = 0; index < board.length; index++) {
+          if (board[index]) continue;
+          board[index] = gameConfig.computerMark;
+          const score = search(false, 1);
+          board[index] = "";
+          if (score > bestScore) {
+            bestScore = score;
+            bestMoves.length = 0;
+            bestMoves.push(index);
+          } else if (score === bestScore) {
+            bestMoves.push(index);
           }
         }
-
-        // Block player's win
-        for (let combo of winningCombos) {
-          const [a, b, c] = combo;
-          if (
-            gameState[a] === gameConfig.playerMark &&
-            gameState[b] === gameConfig.playerMark &&
-            gameState[c] === ""
-          ) {
-            return c;
-          }
-        }
-
-        // Take center
-        if (gameState[4] === "") return 4;
-
-        // Take corners
-        const corners = [0, 2, 6, 8].filter((i) => gameState[i] === "");
-        if (corners.length > 0)
-          return corners[Math.floor(Math.random() * corners.length)];
-
-        // Take any available
-        const available = gameState
-          .map((cell, i) => (cell === "" ? i : -1))
-          .filter((i) => i !== -1);
-        return available.length > 0 ? available[0] : -1;
+        if (bestMoves.length)
+          bestMove = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+        return bestMove;
       }
 
       // Finish computer move
@@ -1183,11 +1321,19 @@
           return;
         }
 
-        showQuestion();
+        currentTurn = "player";
+        if (gameConfig.mode === "vocabulary") {
+          showQuestion();
+        } else {
+          questionAnswered = true;
+          renderBoard();
+          updateStatus();
+        }
       }
 
       // Show question
       function showQuestion() {
+        if (!gameActive || gameConfig.mode !== "vocabulary") return;
         const question = getQuestion();
         document.getElementById("questionText").textContent = question.question;
 
@@ -1208,22 +1354,30 @@
 
       // Handle answer
       function handleAnswer(selected, correct) {
+        if (!gameActive || currentTurn !== "player" || questionAnswered) return;
         const buttons = document.querySelectorAll(".option-btn");
         buttons.forEach((btn) => (btn.disabled = true));
 
         if (selected === correct) {
           buttons[selected].classList.add("correct");
-          questionAnswered = true;
+          const activeRound = roundId;
           setTimeout(() => {
+            if (activeRound !== roundId || !gameActive) return;
+            questionAnswered = true;
             document.getElementById("questionSection").style.display = "none";
+            renderBoard();
             updateStatus();
           }, 1500);
         } else {
           buttons[selected].classList.add("incorrect");
           buttons[correct].classList.add("correct");
+          currentTurn = "computer";
+          updateStatus();
+          const activeRound = roundId;
           setTimeout(() => {
-            computerMove();
+            if (activeRound !== roundId || !gameActive) return;
             document.getElementById("questionSection").style.display = "none";
+            computerMove();
           }, 1500);
         }
       }
@@ -1249,7 +1403,17 @@
       function updateStatus() {
         if (!gameActive) return;
 
-        if (questionAnswered) {
+        if (currentTurn === "computer") {
+          document.getElementById("gameStatus").textContent =
+            "🤖 Computer's turn…";
+          document.getElementById("gameStatus").className =
+            "game-status active";
+        } else if (gameConfig.mode === "classic") {
+          document.getElementById("gameStatus").textContent =
+            "👉 Your turn—choose a square.";
+          document.getElementById("gameStatus").className =
+            "game-status active";
+        } else if (questionAnswered) {
           document.getElementById("gameStatus").textContent =
             "👉 Your turn! Click a cell.";
           document.getElementById("gameStatus").className =
@@ -1272,16 +1436,34 @@
 
       // Reset game
       function resetGame() {
+        roundId++;
         gameState = ["", "", "", "", "", "", "", "", ""];
         gameActive = true;
         questionAnswered = false;
+        currentTurn = gameConfig.playerMark === "X" ? "player" : "computer";
         renderBoard();
         document.getElementById("questionSection").style.display = "none";
         document.getElementById("gameStatus").textContent =
-          "🧠 Answer a question to start!";
+          gameConfig.mode === "classic"
+            ? "👉 Your turn—choose a square."
+            : "🧠 Answer a question to start!";
         document.getElementById("gameStatus").className = "game-status";
         updateScoreDisplay();
-        showQuestion();
+        if (currentTurn === "player") {
+          if (gameConfig.mode === "vocabulary") {
+            showQuestion();
+          } else {
+            questionAnswered = true;
+            renderBoard();
+            updateStatus();
+          }
+        } else {
+          updateStatus();
+          const activeRound = roundId;
+          setTimeout(() => {
+            if (activeRound === roundId && gameActive) computerMove();
+          }, 450);
+        }
       }
 
       // Save stats
@@ -1293,7 +1475,16 @@
       function loadStats() {
         const saved = localStorage.getItem("xoStats");
         if (saved) {
-          stats = JSON.parse(saved);
+          try {
+            const parsed = JSON.parse(saved);
+            stats = {
+              wins: Number(parsed.wins) || 0,
+              losses: Number(parsed.losses) || 0,
+              draws: Number(parsed.draws) || 0,
+            };
+          } catch {
+            stats = { wins: 0, losses: 0, draws: 0 };
+          }
         }
         updateScoreDisplay();
       }
@@ -1316,6 +1507,41 @@
       document.addEventListener("DOMContentLoaded", () => {
         loadStats();
         // Setup screen is already visible by default
+      });
+
+      const fullscreenButton = document.getElementById("fullscreenToggle");
+      fullscreenButton.addEventListener("click", async () => {
+        const area = document.getElementById("xoFullscreenArea");
+        try {
+          if (!document.fullscreenElement) {
+            await area.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (error) {
+          console.warn(
+            "Fullscreen mode is unavailable in this browser.",
+            error,
+          );
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        const isFullscreen = Boolean(document.fullscreenElement);
+        fullscreenButton.setAttribute(
+          "aria-label",
+          isFullscreen ? "Exit fullscreen" : "Enter fullscreen",
+        );
+        fullscreenButton.querySelector("span").textContent = isFullscreen
+          ? "Exit"
+          : "Fullscreen";
+        fullscreenButton.querySelector("i").className = isFullscreen
+          ? "fas fa-compress"
+          : "fas fa-expand";
+      });
+
+      window.addEventListener("load", () => {
+        if (typeof window.refreshGameAds === "function")
+          window.refreshGameAds();
       });
     </script>
   </body>
