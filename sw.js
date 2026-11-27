@@ -3,7 +3,7 @@
  * Provides offline support and caching for game resources
  */
 
-const CACHE_NAME = "esl-games-v1.0.1";
+const CACHE_NAME = "esl-games-v1.0.2";
 const STATIC_RESOURCES = [
   "/games/games.html",
 
@@ -13,7 +13,20 @@ const STATIC_RESOURCES = [
   "/images/image copy 12.png",
   "/images/image copy 2.png",
   "/images/image copy 10.png",
+  "/offline.html",
 ];
+const STATIC_RESOURCE_PATHS = new Set(STATIC_RESOURCES);
+
+function getStaticCacheRequest(requestUrl) {
+  const url = new URL(requestUrl);
+  if (
+    url.origin !== self.location.origin ||
+    !STATIC_RESOURCE_PATHS.has(url.pathname)
+  ) {
+    return null;
+  }
+  return new Request(url.origin + url.pathname);
+}
 
 // Install event - cache static resources
 self.addEventListener("install", (event) => {
@@ -36,7 +49,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith("esl-games-") && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         }),
@@ -58,12 +71,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const cacheRequest = getStaticCacheRequest(event.request.url);
+
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      // Return cached version if available
-      if (cachedResponse) {
-        return cachedResponse;
-      }
+    (cacheRequest
+      ? caches.open(CACHE_NAME).then((cache) => cache.match(cacheRequest))
+      : Promise.resolve(null)
+    ).then((cachedResponse) => {
+      // Return cached version if available.
+      if (cachedResponse) return cachedResponse;
 
       // Try to fetch from network
       return fetch(event.request)
@@ -80,9 +96,11 @@ self.addEventListener("fetch", (event) => {
           // Clone the response for caching
           const responseToCache = response.clone();
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+          if (cacheRequest) {
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(cacheRequest, responseToCache);
+            });
+          }
 
           return response;
         })
@@ -142,7 +160,12 @@ async function clearStoredAnalytics() {
 // Push notifications (for future use)
 self.addEventListener("push", (event) => {
   if (event.data) {
-    const data = event.data.json();
+    let data;
+    try {
+      data = event.data.json();
+    } catch {
+      return;
+    }
 
     const options = {
       body: data.body,
@@ -150,7 +173,7 @@ self.addEventListener("push", (event) => {
       badge: "/images/1.png",
       vibrate: [100, 50, 100],
       data: {
-        url: data.url,
+        url: getSafeNotificationUrl(data.url),
       },
     };
 
@@ -158,12 +181,28 @@ self.addEventListener("push", (event) => {
   }
 });
 
+function getSafeNotificationUrl(value) {
+  try {
+    const url = new URL(value || "/games/games.html", self.location.origin);
+    if (
+      url.origin !== self.location.origin ||
+      !["http:", "https:"].includes(url.protocol)
+    ) {
+      return "/games/games.html";
+    }
+    return url.href;
+  } catch {
+    return "/games/games.html";
+  }
+}
+
 // Handle notification clicks
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
-  if (event.notification.data && event.notification.data.url) {
-    event.waitUntil(clients.openWindow(event.notification.data.url));
+  const url = event.notification.data && event.notification.data.url;
+  if (url) {
+    event.waitUntil(clients.openWindow(getSafeNotificationUrl(url)));
   }
 });
 

@@ -131,10 +131,22 @@ function initializeNavigation() {
     const mobileIcon = freshMobileToggle.querySelector("i");
     let isMenuOpen = false;
 
-    // Initialize aria attributes
+    // Keep collapsed mobile links out of both the accessibility tree and tab order.
+    // On desktop, the navigation is visible and must remain exposed.
+    function syncNavAccessibility() {
+      const shouldHideNav = window.innerWidth <= 1024 && !isMenuOpen;
+      freshNavLinks.inert = shouldHideNav;
+      if (shouldHideNav) {
+        freshNavLinks.setAttribute("aria-hidden", "true");
+      } else {
+        freshNavLinks.removeAttribute("aria-hidden");
+      }
+    }
+
+    // Initialize toggle state and responsive navigation exposure.
     freshMobileToggle.setAttribute("aria-expanded", "false");
     freshMobileToggle.setAttribute("aria-controls", "navLinks");
-    freshNavLinks.setAttribute("aria-hidden", "true");
+    syncNavAccessibility();
 
     // Set aria-expanded on dropdown links
     navItems.forEach((item) => {
@@ -155,11 +167,19 @@ function initializeNavigation() {
       if (mobileIcon) mobileIcon.className = "fas fa-times";
       body.classList.add("mobile-menu-open");
       freshMobileToggle.setAttribute("aria-expanded", "true");
-      freshNavLinks.setAttribute("aria-hidden", "false");
+      syncNavAccessibility();
       // Focus first nav item for accessibility
       const firstNavLink = freshNavLinks.querySelector(".nav-link");
       if (firstNavLink) {
-        setTimeout(() => firstNavLink.focus(), 100);
+        const focusWhenVisible = () => {
+          if (!isMenuOpen || freshNavLinks.inert) return;
+          if (getComputedStyle(firstNavLink).visibility === "visible") {
+            firstNavLink.focus();
+            return;
+          }
+          setTimeout(focusWhenVisible, 50);
+        };
+        requestAnimationFrame(focusWhenVisible);
       }
     }
 
@@ -172,7 +192,7 @@ function initializeNavigation() {
       freshNavLinks.classList.remove("active");
       if (mobileIcon) mobileIcon.className = "fas fa-bars";
       freshMobileToggle.setAttribute("aria-expanded", "false");
-      freshNavLinks.setAttribute("aria-hidden", "true");
+      syncNavAccessibility();
       // Return focus to menu toggle
       freshMobileToggle.focus();
       // Close all dropdowns when closing menu
@@ -291,6 +311,7 @@ function initializeNavigation() {
       if (window.innerWidth > 1024 && isMenuOpen) {
         closeMenu();
       }
+      syncNavAccessibility();
     });
 
     // Handle escape key

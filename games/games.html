@@ -436,16 +436,19 @@
     <link rel="stylesheet" href="../css/main.css?v=1763019900" />
     <link rel="stylesheet" href="../css/header-consolidated.css?v=1763019900" />
     <link rel="stylesheet" href="../css/hero-unified.css?v=1763019900" />
-    <link rel="stylesheet" href="../css/games-page.css?v=20261010" />
+    <link rel="stylesheet" href="../css/games-page.css?v=20261127-a11y" />
     <link rel="stylesheet" href="../css/resources-page.css?v=1763019900" />
     <link rel="stylesheet" href="../css/hubs-enhanced.css" />
     <link rel="stylesheet" href="../css/mobile-optimized.css?v=1763019900" />
     <link rel="stylesheet" href="../css/layout-fixes.css?v=1763019900" />
-    <link rel="stylesheet" href="../css/footer-consolidated.css?v=20260923" />
+    <link
+      rel="stylesheet"
+      href="../css/footer-consolidated.css?v=20261127-a11y"
+    />
     <link rel="stylesheet" href="../css/pillar-heroes.css?v=20261016" />
     <link
       rel="stylesheet"
-      href="../css/page-color-alignment.css?v=20261124-footer-finish"
+      href="../css/page-color-alignment.css?v=20261127-a11y"
     />
   </head>
 
@@ -490,25 +493,41 @@
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../resources/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../resources/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-book-open"></i>
                 Resources
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../downloads/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../downloads/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-download" aria-hidden="true"></i>
                 Downloads
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../teacher-hub/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../teacher-hub/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-chalkboard-user"></i>
                 Teacher
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../resources/lessons-and-blog/blog.html" class="nav-link" role="menuitem">
+              <a
+                href="../resources/lessons-and-blog/blog.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-blog"></i>
                 Blog
               </a>
@@ -2715,11 +2734,7 @@
           html += `
             <article class="game-card ${isComingSoon ? "coming-soon-game" : ""}" data-skill="${
               game.skill
-            }" data-game-id="${game.id}"
-                     onclick="handleCardClick(event, '${game.link}')"
-                     role="article" aria-label="${game.title} - ${
-                       game.skill
-                     } game">
+            }" data-game-id="${game.id}">
               <div class="game-image-container ${
                 game.image && !isComingSoon
                   ? "game-image-container--thumbnail"
@@ -2755,7 +2770,7 @@
                 </div>
               </div>
               <div class="game-content">
-                <h3 class="game-title">${game.title}</h3>
+                <h3 class="game-title"><a href="${game.link}">${game.title}</a></h3>
                 <p class="game-description">${game.cardDescription}</p>
                 <div class="game-meta">
                   <span class="game-duration"><i class="fas fa-clock"></i> ${
@@ -2839,22 +2854,6 @@
             }
           }
         }
-
-        // Re-setup accessibility features for new cards
-        setupCardAccessibility();
-      }
-
-      // Setup accessibility for game cards
-      function setupCardAccessibility() {
-        document.querySelectorAll(".game-card:not(.ad-box)").forEach((card) => {
-          card.setAttribute("tabindex", "0");
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              this.click();
-            }
-          });
-        });
       }
 
       // Format number for display
@@ -3178,23 +3177,6 @@
 
       // Enhanced accessibility features
       function setupAccessibilityFeatures() {
-        // Add keyboard navigation for game cards
-        document.querySelectorAll(".game-card").forEach((card, index) => {
-          card.setAttribute("tabindex", "0");
-          card.setAttribute("role", "button");
-          card.setAttribute(
-            "aria-label",
-            `Play ${card.querySelector(".game-title")?.textContent || "game"}`,
-          );
-
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              card.click();
-            }
-          });
-        });
-
         // Add screen reader announcements for filter changes
         const announcer = document.createElement("div");
         announcer.setAttribute("aria-live", "polite");
@@ -3526,7 +3508,7 @@
     <!-- Mobile Menu Script -->
 
     <!-- Main JavaScript -->
-    <script src="../js/navigation.js?v=20261124-downloads"></script>
+    <script src="../js/navigation.js?v=20261127-a11y"></script>
 
     <!-- Popular games widget removed (was fixed to bottom) -->
   </body>

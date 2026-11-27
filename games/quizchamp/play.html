@@ -2384,6 +2384,85 @@
         }
       }
 
+      function parseMathExpression(expression) {
+        if (expression.length > 100 || !/^[\d+\-*/()\s]+$/.test(expression)) {
+          throw new Error("Invalid expression");
+        }
+
+        let position = 0;
+        const skipSpaces = () => {
+          while (/\s/.test(expression[position] || "")) position++;
+        };
+
+        function parseFactor() {
+          skipSpaces();
+          let sign = 1;
+          if (expression[position] === "+" || expression[position] === "-") {
+            if (expression[position++] === "-") sign = -1;
+            skipSpaces();
+          }
+
+          let value;
+          if (expression[position] === "(") {
+            position++;
+            value = parseExpression();
+            skipSpaces();
+            if (expression[position++] !== ")") {
+              throw new Error("Missing closing parenthesis");
+            }
+          } else {
+            const number = expression.slice(position).match(/^\d+/);
+            if (!number) throw new Error("Expected a number");
+            position += number[0].length;
+            value = Number(number[0]);
+          }
+
+          value *= sign;
+          if (!Number.isFinite(value)) throw new Error("Number out of range");
+          return value;
+        }
+
+        function parseTerm() {
+          let value = parseFactor();
+          while (true) {
+            skipSpaces();
+            const operator = expression[position];
+            if (operator !== "*" && operator !== "/") return value;
+            position++;
+            const right = parseFactor();
+            if (operator === "/" && right === 0) {
+              throw new Error("Division by zero");
+            }
+            value = operator === "*" ? value * right : value / right;
+            if (!Number.isFinite(value)) {
+              throw new Error("Result out of range");
+            }
+          }
+        }
+
+        function parseExpression() {
+          let value = parseTerm();
+          while (true) {
+            skipSpaces();
+            const operator = expression[position];
+            if (operator !== "+" && operator !== "-") return value;
+            position++;
+            const right = parseTerm();
+            value = operator === "+" ? value + right : value - right;
+            if (!Number.isFinite(value)) {
+              throw new Error("Result out of range");
+            }
+          }
+        }
+
+        const result = parseExpression();
+        skipSpaces();
+        if (position !== expression.length) {
+          throw new Error("Unexpected input");
+        }
+        return result;
+      }
+
       function submitMathAnswer() {
         const input = document.getElementById("math-input");
         const expression = input.value.trim();
@@ -2394,12 +2473,7 @@
         }
 
         try {
-          // Basic validation - only allow numbers and basic operators
-          if (!/^[\d+\-*/() ]+$/.test(expression)) {
-            throw new Error("Only use numbers and +, -, *, /, () operators");
-          }
-
-          const result = eval(expression);
+          const result = parseMathExpression(expression);
           const target = gameState.mathTarget;
           const difference = Math.abs(result - target);
 
