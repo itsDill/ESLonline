@@ -4,6 +4,34 @@
   const DATA_URL = "visualvocab-data.json";
   const DICTIONARY_API = "https://api.dictionaryapi.dev/api/v2/entries/en/";
   const MAX_UNIQUE_WORDS = 36;
+  const MAX_WORD_LENGTH = 40;
+  const BLOCKED_TERMS = new Set([
+    "arse",
+    "asshole",
+    "bastard",
+    "bitch",
+    "bullshit",
+    "cock",
+    "cunt",
+    "dammit",
+    "damn",
+    "dick",
+    "fag",
+    "faggot",
+    "fuck",
+    "fucking",
+    "motherfucker",
+    "nigger",
+    "nigga",
+    "piss",
+    "prick",
+    "pussy",
+    "shit",
+    "slut",
+    "twat",
+    "whore",
+  ]);
+  const SAFE_TEXT_PATTERN = /^[\p{L}\p{M}\p{N}\s.,!?;:'’()\-–—]+$/u;
   const UNHELPFUL_DEFINITION =
     /^(senses? (relating|pertaining)|alternative (form|spelling)|obsolete|archaic|plural of|simple past|past participle|present participle|third-person)/i;
   const TONES = [
@@ -270,6 +298,40 @@
         /[\p{L}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+(?:['’][\p{L}]+)*)*/gu,
       ) || []
     );
+  }
+
+  function getInputIssue(text) {
+    if (!SAFE_TEXT_PATTERN.test(text))
+      return "Please use plain text only—links, code, and symbols aren’t supported.";
+
+    const moderationText = text
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[0]/g, "o")
+      .replace(/[1]/g, "i")
+      .replace(/[3]/g, "e")
+      .replace(/[4]/g, "a")
+      .replace(/[5]/g, "s")
+      .replace(/[7]/g, "t");
+
+    const hasBlockedTerm = Array.from(BLOCKED_TERMS).some((term) => {
+      const separatedLetters = term
+        .split("")
+        .map((letter) => letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("[^a-z0-9]*");
+      return new RegExp(
+        `(?:^|[^a-z0-9])${separatedLetters}(?:$|[^a-z0-9])`,
+      ).test(moderationText);
+    });
+
+    if (hasBlockedTerm)
+      return "Please use classroom-appropriate language. Offensive language isn’t supported.";
+
+    if (tokenize(text).some((word) => word.length > MAX_WORD_LENGTH))
+      return `Please keep each word to ${MAX_WORD_LENGTH} letters or fewer.`;
+
+    return "";
   }
 
   function getCurrentText() {
@@ -606,9 +668,21 @@
 
   async function createCards() {
     const text = getCurrentText();
-    const words = getWords(text);
     els.formMessage.textContent = "";
-    if (!text || !words.length) {
+    if (!text) {
+      els.formMessage.textContent =
+        "Add a sentence or a few English words to get started.";
+      return;
+    }
+    const inputIssue = getInputIssue(text);
+    if (inputIssue) {
+      els.cardGrid.replaceChildren();
+      els.results.hidden = true;
+      els.formMessage.textContent = inputIssue;
+      return;
+    }
+    const words = getWords(text);
+    if (!words.length) {
       els.formMessage.textContent =
         "Add a sentence or a few English words to get started.";
       return;
@@ -669,6 +743,11 @@
         : els.wordlistInput.value.trim();
     if (!text) {
       showToast("Add text and create cards before sharing.");
+      return;
+    }
+    const inputIssue = getInputIssue(text);
+    if (inputIssue) {
+      showToast(inputIssue);
       return;
     }
     const url = new URL(window.location.href);

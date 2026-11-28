@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Turn English sentences and word lists into illustrated vocabulary cards with simple definitions and context."
+      content="Visual Vocab is an illustrated vocabulary-card tool in development."
     />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#f5f8ff" />
     <link
       rel="canonical"
@@ -33,9 +34,15 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
-  
-    <link rel="stylesheet" href="../../css/header-consolidated.css?v=20261125-global-chrome" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link
+      rel="stylesheet"
+      href="../../css/header-consolidated.css?v=20261125-global-chrome"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -72,25 +79,41 @@
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../../resources/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../../resources/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-book-open"></i>
                 Resources
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../../downloads/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../../downloads/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-download" aria-hidden="true"></i>
                 Downloads
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../../teacher-hub/index.html" class="nav-link" role="menuitem">
+              <a
+                href="../../teacher-hub/index.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-chalkboard-user"></i>
                 Teacher
               </a>
             </li>
             <li class="nav-item" role="none">
-              <a href="../../resources/lessons-and-blog/blog.html" class="nav-link" role="menuitem">
+              <a
+                href="../../resources/lessons-and-blog/blog.html"
+                class="nav-link"
+                role="menuitem"
+              >
                 <i class="fas fa-blog"></i>
                 Blog
               </a>
@@ -117,10 +140,41 @@
       </div>
     </header>
     <div aria-hidden="true" style="height: 70px"></div>
-    
-    
 
-    <main class="page-shell" id="main-content">
+    <main
+      class="page-shell dev-access"
+      id="dev-access"
+      aria-labelledby="dev-access-title"
+    >
+      <div class="dev-access-card">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> COMING SOON</p>
+        <h1 id="dev-access-title">Visual Vocab is in development.</h1>
+        <p class="intro-text">
+          Enter the developer password to preview this unfinished tool.
+        </p>
+        <form id="dev-access-form">
+          <label for="dev-password">Developer password</label>
+          <div class="dev-access-controls">
+            <input
+              id="dev-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+            <button class="primary-button" type="submit">Unlock preview</button>
+          </div>
+          <p class="dev-access-error" id="dev-access-error" role="alert" hidden>
+            That password didn’t match. Try again.
+          </p>
+        </form>
+        <p class="dev-access-note">
+          Developer preview only—not secure access control.
+        </p>
+      </div>
+    </main>
+
+    <main class="page-shell" id="main-content" tabindex="-1" hidden>
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <p class="eyebrow">
@@ -151,6 +205,14 @@
           ><span class="art-spark spark-two">✧</span>
         </div>
       </section>
+
+      <aside class="development-banner" role="status">
+        <span class="development-banner__label">In development</span>
+        <p>
+          Visual Vocab is still being refined. Features may change during this
+          developer preview.
+        </p>
+      </aside>
 
       <section class="builder panel" aria-labelledby="builder-title">
         <div class="panel-heading">
@@ -293,9 +355,50 @@ curious, discover, tiny, frog, garden, pond</textarea
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="visualvocab-art.js" defer></script>
-    <script src="visualvocab.js" defer></script>
-  
+    <script>
+      (() => {
+        const form = document.getElementById("dev-access-form");
+        const passwordInput = document.getElementById("dev-password");
+        const errorMessage = document.getElementById("dev-access-error");
+        const accessScreen = document.getElementById("dev-access");
+        const preview = document.getElementById("main-content");
+        const skipLink = document.querySelector(".skip-link");
+
+        passwordInput.focus();
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (passwordInput.value !== "12345") {
+            errorMessage.hidden = false;
+            passwordInput.select();
+            return;
+          }
+
+          errorMessage.hidden = true;
+          accessScreen.hidden = true;
+          preview.hidden = false;
+          skipLink.href = "#main-content";
+          preview.focus();
+
+          for (const source of ["visualvocab-art.js", "visualvocab.js"]) {
+            const script = document.createElement("script");
+            script.src = source;
+            await new Promise((resolve, reject) => {
+              script.onload = resolve;
+              script.onerror = reject;
+              document.body.appendChild(script);
+            }).catch(() => {
+              errorMessage.textContent =
+                "The preview could not load. Please reload and try again.";
+              errorMessage.hidden = false;
+              accessScreen.hidden = false;
+              preview.hidden = true;
+            });
+            if (!errorMessage.hidden) break;
+          }
+        });
+      })();
+    </script>
+
     <footer>
       <div class="container">
         <div class="footer-content">
@@ -400,6 +503,6 @@ curious, discover, tiny, frog, garden, pond</textarea
         </div>
       </div>
     </footer>
-  <script src="../../js/navigation.js?v=20261124-downloads" defer></script>
-    </body>
+    <script src="../../js/navigation.js?v=20261124-downloads" defer></script>
+  </body>
 </html>

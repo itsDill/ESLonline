@@ -410,10 +410,11 @@
         const isSaved = saved.has(resource.id);
         return `
         <article class="teacher-resource-card teacher-resource-card--${resource.category}">
-          <a href="${resource.url}" class="tool-card" aria-label="Open ${resource.title}">
+          <a href="${resource.url}" class="tool-card" aria-label="Open ${resource.title}${resource.id === "visual-vocab" ? " developer preview; password required" : ""}">
             <span class="tool-icon" aria-hidden="true"><i class="${resource.icon}"></i></span>
             <div class="tool-content">
               <div class="teacher-resource-tags">
+                ${resource.id === "visual-vocab" ? '<span class="teacher-resource-tag">Coming soon · Developer preview</span>' : ""}
                 <span class="teacher-resource-tag teacher-resource-type">${typeLabels[resource.type]}</span>
                 ${levelBadges}
               </div>
