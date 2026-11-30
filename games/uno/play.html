@@ -762,7 +762,16 @@
 
       #colorPicker.show {
         display: flex !important;
-        animation: modalAppear 0.3s ease-out;
+        animation: pickerFadeIn 180ms ease-out;
+      }
+
+      @keyframes pickerFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
       }
 
       @keyframes modalAppear {
@@ -853,6 +862,30 @@
 
       .draw-deck:hover .card:nth-child(2) {
         transform: rotate(3deg) translate(-2px, -5px);
+      }
+
+      .player-hand .card {
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .current-card.card-arrive {
+        animation: cardArrival 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+
+      @keyframes cardArrival {
+        0% {
+          opacity: 0.65;
+          transform: translateY(-14px) rotate(5deg) scale(0.94);
+        }
+        70% {
+          transform: translateY(2px) rotate(-1deg) scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotate(0) scale(1);
+        }
       }
 
       /* Game Status Glass Effect */
@@ -969,6 +1002,23 @@
         justify-content: space-between;
       }
 
+      .piles-area {
+        display: grid;
+        width: min(100%, 380px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        justify-items: center;
+        gap: clamp(18px, 5vw, 40px);
+        align-self: center;
+      }
+
+      .piles-area > .deck-area,
+      .piles-area > .center-area {
+        grid-area: auto;
+        width: 100%;
+        margin: 0;
+      }
+
       @media (max-width: 768px) {
         .game-board {
           gap: 0.3rem;
@@ -1015,10 +1065,12 @@
       .deck-area {
         z-index: 10 !important;
         position: relative;
-        margin-left: 2rem;
+        margin-left: 0;
       }
 
       .draw-deck {
+        width: 75px;
+        height: 112px;
         z-index: 10;
         position: relative;
       }
@@ -1080,6 +1132,10 @@
           width: 50px !important;
           height: 75px !important;
         }
+        .draw-deck {
+          width: 50px;
+          height: 75px;
+        }
         /* Touch-friendly tap targets */
         .player-hand .card.playable {
           min-width: 44px;
@@ -1124,6 +1180,10 @@
         .draw-deck .card {
           width: 42px !important;
           height: 63px !important;
+        }
+        .draw-deck {
+          width: 42px;
+          height: 63px;
         }
       }
 
@@ -1328,7 +1388,7 @@
 
       /* Color Picker - Clean UNO Style */
       .color-picker {
-        background: rgba(0, 0, 0, 0.7);
+        background: rgba(5, 10, 25, 0.78);
         position: fixed;
         top: 0;
         left: 0;
@@ -1337,23 +1397,30 @@
         display: none;
         align-items: center;
         justify-content: center;
-        z-index: 1000;
+        z-index: 1300;
         padding: 1rem;
-        touch-action: none;
+        touch-action: manipulation;
+        isolation: isolate;
       }
 
       .color-options {
-        background: transparent;
-        padding: 0;
+        background: linear-gradient(155deg, #172644, #0d1832);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: clamp(20px, 4vw, 32px);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
         display: flex;
-        gap: 0;
         flex-direction: column;
         align-items: center;
         max-width: 90vw;
       }
 
       .color-options::before {
-        display: none;
+        content: "Choose a color";
+        color: #f8fafc;
+        margin-bottom: 18px;
+        font-size: 1.15rem;
+        font-weight: 750;
       }
 
       .color-options-grid {
@@ -1363,16 +1430,23 @@
       }
 
       .color-option {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        border: 4px solid white;
-        font-size: 0;
-        color: transparent;
+        display: grid;
+        width: clamp(64px, 12vw, 88px);
+        height: clamp(64px, 12vw, 88px);
+        place-items: center;
+        border-radius: 22px;
+        border: 3px solid rgba(255, 255, 255, 0.78);
+        color: white;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
         cursor: pointer;
         transition:
-          transform 0.15s ease,
-          box-shadow 0.15s ease;
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          border-color 160ms ease;
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
@@ -1380,11 +1454,12 @@
 
       @media (max-width: 480px) {
         .color-options-grid {
-          gap: 10px;
+          gap: 9px;
         }
         .color-option {
-          width: 65px;
-          height: 65px;
+          width: min(18vw, 72px);
+          height: min(18vw, 72px);
+          border-radius: 18px;
         }
       }
 
@@ -1402,9 +1477,14 @@
       }
 
       .color-option:hover {
-        transform: scale(1.15);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-        border-color: white;
+        transform: translateY(-5px) scale(1.04);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        border-color: #fff;
+      }
+
+      .color-option:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
       }
 
       .color-option:active {
@@ -2000,33 +2080,30 @@
         display: none !important;
       }
 
-      /* Desktop-style game window, matching the Crossword game chrome. */
+      /* UNO table shell and compact game toolbar. */
       .uno-window {
         position: relative;
         z-index: 2;
         display: flex;
-        width: min(100% - 32px, 1480px);
+        width: min(100% - 32px, 1440px);
         min-width: 0;
         flex-direction: column;
-        margin: clamp(12px, 2.5vw, 32px) auto 0;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 20px;
-        background: rgba(12, 18, 43, 0.82);
-        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        margin: clamp(12px, 2vw, 24px) auto 0;
+        overflow: visible;
       }
 
       .uno-window-bar {
         display: flex;
-        min-height: 52px;
+        min-height: 58px;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 0 18px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(8, 13, 32, 0.84);
+        margin-bottom: 14px;
+        padding: 8px 16px;
+        border: 1px solid rgba(167, 243, 208, 0.2);
+        border-radius: 18px;
+        background: linear-gradient(110deg, rgba(9, 28, 48, 0.96), rgba(8, 48, 54, 0.92));
+        box-shadow: 0 12px 30px rgba(1, 10, 25, 0.28);
         color: #f8fafc;
       }
 
@@ -2038,8 +2115,8 @@
 
       .uno-window-title {
         min-width: 0;
-        gap: 10px;
-        font-size: 0.82rem;
+        gap: 11px;
+        font-size: 0.9rem;
         font-weight: 750;
         letter-spacing: 0.02em;
       }
@@ -2050,25 +2127,20 @@
         white-space: nowrap;
       }
 
-      .uno-window-lights {
-        display: flex;
+      .uno-window-mark {
+        display: inline-grid;
+        width: 38px;
+        height: 38px;
         flex: 0 0 auto;
-        gap: 6px;
-      }
-
-      .uno-window-lights i {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #fb7185;
-      }
-
-      .uno-window-lights i:nth-child(2) {
-        background: #fbbf24;
-      }
-
-      .uno-window-lights i:nth-child(3) {
-        background: #34d399;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #ef4444, #b91c1c);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        box-shadow: 0 5px 14px rgba(239, 68, 68, 0.28);
       }
 
       .uno-window-actions {
@@ -2078,21 +2150,27 @@
 
       .uno-window-action {
         display: inline-grid;
-        width: 34px;
-        height: 30px;
+        width: 38px;
+        height: 36px;
         place-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.09);
         color: #f8fafc;
         font: inherit;
         font-size: 1rem;
         cursor: pointer;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease;
       }
 
       .uno-window-action:hover,
       .uno-window-action:focus-visible {
-        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-2px);
+        border-color: rgba(167, 243, 208, 0.55);
+        background: rgba(255, 255, 255, 0.16);
         outline: 2px solid #46bbe5;
         outline-offset: 2px;
       }
@@ -2103,7 +2181,15 @@
         grid-template-columns: minmax(0, 1fr) 320px;
         align-items: stretch;
         gap: 20px;
-        padding: 16px;
+        padding: clamp(12px, 2vw, 22px);
+        border: 1px solid rgba(167, 243, 208, 0.18);
+        border-radius: 28px;
+        background:
+          radial-gradient(ellipse at 42% 34%, rgba(12, 103, 87, 0.35), transparent 58%),
+          linear-gradient(145deg, rgba(8, 23, 42, 0.96), rgba(7, 31, 42, 0.94));
+        box-shadow:
+          inset 0 1px rgba(255, 255, 255, 0.05),
+          0 24px 64px rgba(1, 8, 22, 0.32);
       }
 
       .uno-game-main {
@@ -2334,6 +2420,11 @@
         display: none;
       }
 
+      .uno-window.is-maximized .color-picker {
+        position: fixed;
+        z-index: 9999;
+      }
+
       .uno-window.is-maximized {
         position: fixed;
         z-index: 120;
@@ -2434,6 +2525,12 @@
         display: none !important;
       }
 
+      .uno-window:fullscreen .color-picker,
+      .uno-window:-webkit-full-screen .color-picker {
+        position: absolute;
+        z-index: 9999;
+      }
+
       @media (max-width: 1050px) {
         .uno-window-body {
           grid-template-columns: minmax(0, 1fr);
@@ -2452,12 +2549,13 @@
         .uno-window {
           width: calc(100% - 16px);
           margin-top: 8px;
-          border-radius: 14px;
         }
 
         .uno-window-bar {
-          min-height: 44px;
-          padding: 0 10px;
+          min-height: 48px;
+          margin-bottom: 8px;
+          padding: 6px 9px;
+          border-radius: 14px;
         }
 
         .uno-window-body {
@@ -2468,6 +2566,12 @@
         .uno-window-title {
           gap: 7px;
           font-size: 0.72rem;
+        }
+
+        .uno-window-mark {
+          width: 32px;
+          height: 32px;
+          border-radius: 10px;
         }
 
         .uno-window-action {
@@ -2494,10 +2598,8 @@
     >
       <div class="uno-window-bar">
         <div class="uno-window-title">
-          <span class="uno-window-lights" aria-hidden="true"
-            ><i></i><i></i><i></i
-          ></span>
-          <span>English UNO · Game window</span>
+          <span class="uno-window-mark" aria-hidden="true">UNO</span>
+          <span>English UNO · Word challenge</span>
         </div>
         <div class="uno-window-actions">
           <button
@@ -2801,8 +2903,13 @@
                 <!-- Computer cards will be generated here -->
               </div>
 
-              <!-- Draw Deck -->
-              <div class="deck-area">
+              <div
+                class="piles-area"
+                role="group"
+                aria-label="Draw and discard piles"
+              >
+                <!-- Draw Deck -->
+                <div class="deck-area">
                 <div
                   class="draw-deck"
                   onclick="drawCard()"
@@ -2826,10 +2933,10 @@
                   <div>Draw Pile</div>
                   <div id="deckCount">Cards: 94</div>
                 </div>
-              </div>
+                </div>
 
-              <!-- Center Area -->
-              <div class="center-area">
+                <!-- Center Area -->
+                <div class="center-area">
                 <div
                   class="card current-card"
                   id="currentCard"
@@ -2841,6 +2948,7 @@
                 <div class="game-stats" aria-live="polite">
                   <div>Current Card</div>
                   <div id="currentColor">Color: Red</div>
+                </div>
                 </div>
               </div>
 
@@ -2978,6 +3086,57 @@
           </div>
         </aside>
       </div>
+      <div
+        class="color-picker"
+        id="colorPicker"
+        role="dialog"
+        aria-labelledby="colorPickerTitle"
+        aria-modal="true"
+      >
+        <div id="colorPickerTitle" class="sr-only">
+          Choose a color for wild card
+        </div>
+        <div class="color-options">
+          <div
+            class="color-options-grid"
+            role="radiogroup"
+            aria-label="Select card color"
+          >
+            <button
+              class="color-option red"
+              onclick="selectColor('red')"
+              role="radio"
+              aria-label="Red"
+            >
+              Red
+            </button>
+            <button
+              class="color-option blue"
+              onclick="selectColor('blue')"
+              role="radio"
+              aria-label="Blue"
+            >
+              Blue
+            </button>
+            <button
+              class="color-option green"
+              onclick="selectColor('green')"
+              role="radio"
+              aria-label="Green"
+            >
+              Green
+            </button>
+            <button
+              class="color-option yellow"
+              onclick="selectColor('yellow')"
+              role="radio"
+              aria-label="Yellow"
+            >
+              Yellow
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <script>
@@ -3034,59 +3193,6 @@
         });
       })();
     </script>
-
-    <!-- Color Picker Modal -->
-    <div
-      class="color-picker"
-      id="colorPicker"
-      role="dialog"
-      aria-labelledby="colorPickerTitle"
-      aria-modal="true"
-    >
-      <div id="colorPickerTitle" class="sr-only">
-        Choose a color for wild card
-      </div>
-      <div class="color-options">
-        <div
-          class="color-options-grid"
-          role="radiogroup"
-          aria-label="Select card color"
-        >
-          <button
-            class="color-option red"
-            onclick="selectColor('red')"
-            role="radio"
-            aria-label="Red"
-          >
-            R
-          </button>
-          <button
-            class="color-option blue"
-            onclick="selectColor('blue')"
-            role="radio"
-            aria-label="Blue"
-          >
-            B
-          </button>
-          <button
-            class="color-option green"
-            onclick="selectColor('green')"
-            role="radio"
-            aria-label="Green"
-          >
-            G
-          </button>
-          <button
-            class="color-option yellow"
-            onclick="selectColor('yellow')"
-            role="radio"
-            aria-label="Yellow"
-          >
-            Y
-          </button>
-        </div>
-      </div>
-    </div>
 
     <!-- Game Message Modal -->
     <div
@@ -3681,8 +3787,9 @@
           const gameMessage = document.getElementById("gameMessage");
           const settingsModal = document.getElementById("settingsModal");
 
-          if (colorPicker?.style.display === "flex") {
-            colorPicker.style.display = "none";
+          if (colorPicker?.classList.contains("show")) {
+            document.querySelector("#colorPicker .color-option")?.focus();
+            return;
           }
           if (gameMessage?.style.display === "flex") {
             closeMessage();
@@ -3703,7 +3810,7 @@
         // Number keys 1-4 for color selection when picker is open
         if (["1", "2", "3", "4"].includes(e.key)) {
           const colorPicker = document.getElementById("colorPicker");
-          if (colorPicker?.style.display === "flex") {
+          if (colorPicker?.classList.contains("show")) {
             const colors = ["red", "blue", "green", "yellow"];
             selectColor(colors[parseInt(e.key) - 1]);
             e.preventDefault();
@@ -3863,29 +3970,35 @@
       }
 
       // Create a standard UNO deck
+      let nextCardId = 0;
+
+      function createUnoCard(color, value, type) {
+        return { id: ++nextCardId, color, value, type };
+      }
+
       function createDeck() {
         gameState.deck = [];
 
         // Number cards (0-9) for each color
         colors.forEach((color) => {
           numbers.forEach((number) => {
-            gameState.deck.push({ color, value: number, type: "number" });
+            gameState.deck.push(createUnoCard(color, number, "number"));
             if (number !== 0) {
-              gameState.deck.push({ color, value: number, type: "number" });
+              gameState.deck.push(createUnoCard(color, number, "number"));
             }
           });
 
           // Action cards (2 of each per color)
           actions.forEach((action) => {
-            gameState.deck.push({ color, value: action, type: "action" });
-            gameState.deck.push({ color, value: action, type: "action" });
+            gameState.deck.push(createUnoCard(color, action, "action"));
+            gameState.deck.push(createUnoCard(color, action, "action"));
           });
         });
 
         // Wild cards (4 of each)
         for (let i = 0; i < 4; i++) {
-          gameState.deck.push({ color: "wild", value: "wild", type: "wild" });
-          gameState.deck.push({ color: "wild", value: "draw4", type: "wild" });
+          gameState.deck.push(createUnoCard("wild", "wild", "wild"));
+          gameState.deck.push(createUnoCard("wild", "draw4", "wild"));
         }
       }
 
@@ -3936,12 +4049,70 @@
       // Update player hand display
       function updatePlayerHand() {
         const playerHand = document.getElementById("playerHand");
-        playerHand.innerHTML = "";
+        const existingCards = new Map(
+          Array.from(playerHand.children, (element) => [
+            element.dataset.cardId,
+            element,
+          ]),
+        );
+        let nextElement = playerHand.firstElementChild;
 
         gameState.playerHand.forEach((card, index) => {
-          const cardElement = createCardElement(card, index, true);
-          playerHand.appendChild(cardElement);
+          const cardId = String(card.id);
+          let cardElement = existingCards.get(cardId);
+
+          if (cardElement) {
+            existingCards.delete(cardId);
+            updatePlayerCardInteraction(cardElement, card, index);
+          } else {
+            cardElement = createCardElement(card, index, true);
+            if (gameState.lastDrawnCardId === card.id) {
+              cardElement.classList.add("drawing");
+            }
+          }
+
+          if (cardElement !== nextElement) {
+            playerHand.insertBefore(cardElement, nextElement);
+          }
+          nextElement = cardElement.nextElementSibling;
         });
+
+        existingCards.forEach((cardElement) => cardElement.remove());
+      }
+
+      function updatePlayerCardInteraction(cardElement, card, index) {
+        const playable = isCardPlayable(card);
+        cardElement.classList.toggle("playable", playable);
+        cardElement.onclick = playable ? () => playCardById(card.id) : null;
+        cardElement.onkeypress = playable
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                playCardById(card.id);
+                event.preventDefault();
+              }
+            }
+          : null;
+        cardElement.tabIndex = playable ? 0 : -1;
+
+        if (playable) {
+          cardElement.setAttribute("role", "button");
+          cardElement.setAttribute(
+            "aria-label",
+            `Play ${card.value} ${card.color} card`,
+          );
+          if (gameState.showHints) {
+            cardElement.title = `Click to play this ${card.color} ${card.value}`;
+          } else {
+            cardElement.removeAttribute("title");
+          }
+        } else {
+          cardElement.removeAttribute("role");
+          cardElement.removeAttribute("title");
+          cardElement.setAttribute(
+            "aria-label",
+            `${card.value} ${card.color} card - not playable`,
+          );
+        }
       }
 
       // Update computer hand display
@@ -3978,6 +4149,7 @@
           // Card back design handled by CSS
         } else {
           // Player card (face up)
+          cardDiv.dataset.cardId = String(card.id);
           cardDiv.classList.add(card.color);
 
           // Add data attribute for corner display
@@ -4036,37 +4208,18 @@
           }
 
           cardDiv.appendChild(content);
-
-          // Check if card is playable
-          if (isCardPlayable(card)) {
-            cardDiv.classList.add("playable");
-            cardDiv.onclick = () => playCard(index);
-            cardDiv.tabIndex = 0;
-            cardDiv.setAttribute("role", "button");
-            cardDiv.setAttribute(
-              "aria-label",
-              `Play ${card.value} ${card.color} card`,
-            );
-            cardDiv.onkeypress = (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                playCard(index);
-                e.preventDefault();
-              }
-            };
-
-            // Add tooltip for card hints
-            if (gameState.showHints) {
-              cardDiv.title = `Click to play this ${card.color} ${card.value}`;
-            }
-          } else {
-            cardDiv.setAttribute(
-              "aria-label",
-              `${card.value} ${card.color} card - not playable`,
-            );
-          }
+          updatePlayerCardInteraction(cardDiv, card, index);
         }
 
         return cardDiv;
+      }
+
+      function playCardById(cardId) {
+        if (gameState.pendingWildCard) return;
+        const cardIndex = gameState.playerHand.findIndex(
+          (card) => card.id === cardId,
+        );
+        if (cardIndex !== -1) playCard(cardIndex);
       }
 
       // Get random vocabulary word for color based on difficulty
@@ -4177,10 +4330,19 @@
 
       // Play a card
       function playCard(cardIndex) {
-        if (!gameState.playerTurn || gameState.gameOver) return;
+        if (
+          !gameState.playerTurn ||
+          gameState.gameOver ||
+          gameState.pendingWildCard
+        ) {
+          return;
+        }
 
         const card = gameState.playerHand[cardIndex];
-        if (!isCardPlayable(card)) return;
+        if (!card || !isCardPlayable(card)) return;
+        const playedCardElement = Array.from(
+          document.querySelectorAll("#playerHand .card[data-card-id]"),
+        ).find((element) => element.dataset.cardId === String(card.id));
 
         // Remove card from player hand
         gameState.playerHand.splice(cardIndex, 1);
@@ -4201,20 +4363,21 @@
 
         // Create card play particles
         if (gameState.animationsEnabled) {
-          createParticles(
-            document.querySelector(
-              `#playerHand .card:nth-child(${cardIndex + 1})`,
-            ),
-          );
+          createParticles(playedCardElement);
         }
 
         // Handle wild cards
         if (card.type === "wild") {
+          updateDisplay();
           showColorPicker(card);
           return;
         }
 
         // Play the card
+        finishPlayerCardPlay(card);
+      }
+
+      function finishPlayerCardPlay(card) {
         executeCardPlay(card);
         playCardSound();
         announceToScreenReader(
@@ -4307,17 +4470,22 @@
       // Show color picker
       function showColorPicker(card) {
         gameState.pendingWildCard = card;
-        document.getElementById("colorPicker").classList.add("show");
+        const colorPicker = document.getElementById("colorPicker");
+        colorPicker.classList.add("show");
+        colorPicker.querySelector(".color-option")?.focus();
       }
 
       // Select color for wild card
       function selectColor(color) {
         const card = gameState.pendingWildCard;
+        if (!card || !colors.includes(color)) return;
+
         card.color = color;
         gameState.currentColor = color;
+        gameState.pendingWildCard = null;
 
         document.getElementById("colorPicker").classList.remove("show");
-        executeCardPlay(card);
+        finishPlayerCardPlay(card);
       }
 
       // Computer turn with improved AI
@@ -4548,12 +4716,20 @@
 
       // Draw card
       function drawCard() {
-        if (!gameState.playerTurn || gameState.gameOver) return;
+        if (
+          !gameState.playerTurn ||
+          gameState.gameOver ||
+          gameState.pendingWildCard
+        ) {
+          return;
+        }
 
         if (gameState.deck.length === 0) reshuffleDeck();
 
         const drawnCard = gameState.deck.pop();
+        if (!drawnCard) return;
         gameState.playerHand.push(drawnCard);
+        gameState.lastDrawnCardId = drawnCard.id;
         gameState.moveCount++;
 
         playDrawSound();
@@ -4561,6 +4737,15 @@
           `Drew ${drawnCard.value} ${drawnCard.color} card. ${gameState.playerHand.length} cards in hand.`,
         );
         updateDisplay();
+
+        setTimeout(() => {
+          document
+            .querySelector(`#playerHand [data-card-id="${drawnCard.id}"]`)
+            ?.classList.remove("drawing");
+          if (gameState.lastDrawnCardId === drawnCard.id) {
+            gameState.lastDrawnCardId = null;
+          }
+        }, 450);
 
         // Check if drawn card is playable
         if (isCardPlayable(drawnCard)) {
@@ -4627,7 +4812,10 @@
         const card = gameState.currentCard;
 
         if (card) {
+          const cardId = String(card.id);
+          const isNewCard = currentCardElement.dataset.cardId !== cardId;
           currentCardElement.className = `card current-card ${card.color}`;
+          currentCardElement.dataset.cardId = cardId;
 
           // Add data attribute for corner display
           if (card.type === "number") {
@@ -4683,6 +4871,12 @@
           }
 
           currentCardElement.innerHTML = content;
+
+          if (isNewCard && gameState.animationsEnabled) {
+            currentCardElement.classList.remove("card-arrive");
+            void currentCardElement.offsetWidth;
+            currentCardElement.classList.add("card-arrive");
+          }
 
           // Update color indicator
           document.getElementById("currentColor").textContent =
